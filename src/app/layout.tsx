@@ -6,6 +6,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import BottomBar from '@/components/BottomBar';
 import Effects from '@/components/Effects';
+import BadgeSpace from '@/components/BadgeSpace';
 import './globals.css';
 
 const fraunces = localFont({
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <BottomBar />
         <Effects />
+        <BadgeSpace />
       </body>
     </html>
   );
