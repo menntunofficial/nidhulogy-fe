@@ -35,7 +35,8 @@ npm run build    # static site in ./out
      If Telegram later upgrades the group to a supergroup, alerts follow the new id automatically
      and the function log shows the new id to save here.
    - `TELEGRAM_FANS_CHAT_ID`: the group that receives anonymous fan notes from `/notes/`
-     ("Nidhulogy Fans Msg", `-5413321156`). Same bot, different group.
+     ("Nidhulogy Fans Msg", `-5413321156`). Same bot, different group. A photo or video sent with
+     a note arrives as a blurred (spoiler) reply under the note; tap to reveal it.
 
    Then trigger a new deploy so the function picks them up.
 3. **Forms:** Netlify → Forms → enable form detection if it's off. Both forms (`enquiry` and `fan-note`) are registered from `public/__forms.html`.

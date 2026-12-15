@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { site } from '@/data/site';
-import { Close, Menu, Moon, Sun } from './Icons';
+import { Close, HeartFill, Menu, Moon, Sun } from './Icons';
 
 export const isActive = (path: string, href: string) =>
   href === '/' ? path === '/' : path === href || path === href.replace(/\/$/, '');
@@ -60,6 +60,9 @@ export default function SiteHeader() {
           {site.nav.slice(1, 4).map((l) => (
             <a key={l.href} href={l.href} aria-current={isActive(path, l.href) ? 'page' : undefined}>{l.label}</a>
           ))}
+          <a href="/notes/" className="nav-note" aria-current={isActive(path, '/notes/') ? 'page' : undefined}>
+            <HeartFill size={14} /> Fan notes
+          </a>
         </nav>
         <div className="top-actions">
           <button
@@ -92,6 +95,7 @@ export default function SiteHeader() {
             {site.nav.map((l, i) => (
               <a key={l.href} href={l.href} style={{ ['--i' as string]: i }} aria-current={isActive(path, l.href) ? 'page' : undefined}>
                 {l.label}
+                {l.href === '/notes/' && <span className="new-tag">photos too</span>}
               </a>
             ))}
             <div className="sheet-social">

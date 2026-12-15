@@ -1,7 +1,7 @@
 import Photo from '@/components/Photo';
 import { CtaBand, Marquee, RiseTitle, SectionHead } from '@/components/Blocks';
 import { Doodle, Heart, Polaroid, Sparkle } from '@/components/Decor';
-import { Arrow, Chat, Play } from '@/components/Icons';
+import { Arrow, Camera, Chat, HeartFill, Play } from '@/components/Icons';
 import { fanNotes, site } from '@/data/site';
 import { byId, byIds, byPick } from '@/lib/images';
 import { whatsappLink } from '@/lib/contact';
@@ -49,7 +49,12 @@ export default function Home() {
               <a href="/portfolio/" className="btn btn-glass glass">See her work</a>
             )}
           </div>
-          <div className="hero-handles fade-up" style={{ ['--i' as string]: 5 }}>
+          <a href="/notes/" className="fan-chip fade-up" style={{ ['--i' as string]: 5 }}>
+            <span className="fc-heart"><HeartFill size={16} /></span>
+            <span><b>Fan?</b> Send Nidhi an anonymous note, photo or video</span>
+            <Arrow size={16} />
+          </a>
+          <div className="hero-handles fade-up" style={{ ['--i' as string]: 6 }}>
             <a href={site.social.instagram} target="_blank" rel="noopener">
               <small>Instagram</small><b>{stats.instagramFollowers ?? '@nidhulogy'}</b>
             </a>
@@ -88,6 +93,34 @@ export default function Home() {
           <div className="intro-photos" aria-hidden="true">
             <Polaroid photo={byId('floral-dress-sky-balcony')} caption="chasing clouds" tilt={-4} tape="pink" sizes="(min-width: 960px) 22vw, 45vw" className="ip1" />
             <Polaroid photo={byId('red-anarkali-balcony')} caption={<>festive feels <Heart size={13} /></>} tilt={5} tape="peach" sizes="(min-width: 960px) 22vw, 45vw" className="ip2" delay="140ms" />
+          </div>
+        </section>
+
+        {/* ---------- Fan notes: highlighted feature ---------- */}
+        <section className="notes-teaser glass tint-1 reveal" aria-labelledby="fan-title">
+          <Sparkle size={16} className="tw" style={{ top: 22, right: 28 }} />
+          <Sparkle size={10} className="tw" style={{ bottom: 30, left: '46%', ['--tw' as string]: '1.4s' }} />
+          <div className="nt-copy">
+            <span className="badge sticker nt-new"><i />New · for her fans</span>
+            <h2 className="h2" id="fan-title">Say hi to Nidhi, <em>anonymously.</em></h2>
+            <p className="muted">A compliment, a question, a biology doubt or an idea for her next video. Add a photo or a short video if you like. No sign-up, no email: your note goes straight to her.</p>
+            <div className="nt-actions">
+              <a className="btn btn-primary" href="/notes/">Write a note <HeartFill size={16} /></a>
+              <span className="nt-media"><Camera size={16} /> photos &amp; videos welcome</span>
+            </div>
+          </div>
+          <a className="mini-letter" href="/notes/" aria-hidden="true" tabIndex={-1}>
+            <span className="tape tape-pink" />
+            <span className="ml-dear hand">Dear Nidhi,</span>
+            <span className="ml-line hand"><span className="ml-type">your kedarnath vlog was so pretty…</span></span>
+            <span className="ml-line" /><span className="ml-line" />
+            <span className="ml-from hand">— a secret admirer</span>
+            <span className="ml-heart"><HeartFill size={14} /></span>
+            <span className="ml-heart h2b"><HeartFill size={10} /></span>
+            <span className="ml-heart h3b"><HeartFill size={12} /></span>
+          </a>
+          <div className="stickies" aria-hidden="true">
+            {fanNotes.prompts.map((p, i) => <span key={p.label} className={`sticky s${i % 4}`}>{p.label}</span>)}
           </div>
         </section>
 
@@ -151,20 +184,6 @@ export default function Home() {
                 <Arrow size={20} />
               </a>
             ))}
-          </div>
-        </section>
-
-        {/* ---------- Fan notes teaser ---------- */}
-        <section className="notes-teaser glass tint-2 reveal" aria-labelledby="fan-title">
-          <Sparkle size={16} className="tw" style={{ top: 22, right: 28 }} />
-          <div>
-            <p className="ey">For her fans</p>
-            <h2 className="h2" id="fan-title">Say hi, <em>anonymously.</em></h2>
-            <p className="muted" style={{ marginTop: 10 }}>A compliment, a question, a biology doubt or an idea for her next video. No sign-up, no email: your note goes straight to Nidhi.</p>
-            <a className="btn btn-primary" href="/notes/" style={{ marginTop: 18 }}>Leave a note <Heart size={16} /></a>
-          </div>
-          <div className="stickies" aria-hidden="true">
-            {fanNotes.prompts.map((p, i) => <span key={p.label} className={`sticky s${i % 4}`}>{p.label}</span>)}
           </div>
         </section>
 

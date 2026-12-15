@@ -289,4 +289,7 @@ export const fanNotes = {
   ],
   maxLength: 1000,
   cooldownSeconds: 45,
+  // Netlify accepts up to 8 MB per submission; keep a margin for the text fields.
+  maxVideoMB: 7.5,
+  photoMaxEdge: 1800,
 };

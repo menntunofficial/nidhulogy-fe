@@ -6,7 +6,7 @@ import { byId } from '@/lib/images';
 
 export const metadata: Metadata = {
   title: 'Fan notes',
-  description: 'Send Nidhi Dubey (@nidhulogy) an anonymous note: a compliment, a question, a video idea or a biology doubt. No sign-up, no email.',
+  description: 'Send Nidhi Dubey (@nidhulogy) an anonymous note, photo or short video: a compliment, a question, a video idea or a biology doubt. No sign-up, no email.',
   alternates: { canonical: '/notes/' },
 };
 
@@ -20,10 +20,10 @@ export default function Notes() {
   return (
     <div className="wrap notes-page">
       <section className="notes-side" aria-labelledby="nt-title">
-        <p className="ey fade-up" style={{ ['--i' as string]: 0 }}>Fan mail</p>
+        <p className="ey fade-up" style={{ ['--i' as string]: 0 }}>Fan mail · photos &amp; videos too</p>
         <div id="nt-title"><RiseTitle text="Leave Nidhi a" accent="little note." /></div>
         <p className="lead fade-up" style={{ ['--i' as string]: 3 }}>
-          Loved a video? Have a doubt from biology class, an idea for a reel, or just want to say hi? Write it here. You don&apos;t have to say who you are.
+          Loved a video? Have a doubt from biology class, an idea for a reel, or just want to say hi? Write it here, and add a photo or a short video if you like. You don&apos;t have to say who you are.
         </p>
 
         <div className="nt-photo">

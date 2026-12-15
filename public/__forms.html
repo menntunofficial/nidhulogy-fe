@@ -17,12 +17,13 @@
   <textarea name="message"></textarea>
   <input name="page">
 </form>
-<!-- Anonymous fan notes from /notes/. Goes to the "Nidhulogy Fans Msg" Telegram group. -->
-<form name="fan-note" data-netlify="true" netlify-honeypot="bot-field" hidden>
+<!-- Anonymous fan notes from /notes/, with one optional photo or short video (Netlify caps a submission at 8 MB). Goes to the "Nidhulogy Fans Msg" Telegram group. -->
+<form name="fan-note" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
   <input name="bot-field">
   <input name="name">
   <input name="vibe">
   <textarea name="message"></textarea>
+  <input type="file" name="media">
 </form>
 </body>
 </html>
