@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildMessage, handler, waNumber } from '../netlify/functions/submission-created.mjs';
+import { buildFanMessage, buildMessage, handler, waNumber } from '../netlify/functions/submission-created.mjs';
 
 const payload = {
   form_name: 'enquiry',
@@ -87,5 +87,48 @@ test('follows a group that Telegram upgraded to a supergroup', async () => {
 test('handler without env vars does not crash', async () => {
   delete process.env.TELEGRAM_BOT_TOKEN;
   const res = await handler({ body: JSON.stringify({ payload }) });
+  assert.match(res.body, /without Telegram/);
+});
+
+const fanNote = {
+  form_name: 'fan-note',
+  created_at: '2026-12-16T03:00:00.000Z',
+  data: { name: '', vibe: '🌸 Compliment', message: 'Your <b>Kedarnath</b> vlog made my day & my mom cried', ip: '1.2.3.4', user_agent: 'Mozilla', referrer: 'https://instagram.com', page: 'x' },
+};
+
+test('fan note shows only the chosen name, vibe and note, never technical details', () => {
+  const { text, reply_markup } = buildFanMessage(fanNote);
+  assert.match(text, /New fan note<\/b> · 🌸 Compliment/);
+  assert.match(text, /<i>Anonymous<\/i>/);
+  assert.match(text, /Your &lt;b&gt;Kedarnath&lt;\/b&gt; vlog made my day &amp; my mom cried/);
+  assert.doesNotMatch(text, /1\.2\.3\.4|Mozilla|instagram\.com/);
+  assert.equal(reply_markup, undefined);
+  const named = buildFanMessage({ data: { name: 'Riya from Pune', message: 'see www.spam.example' } });
+  assert.match(named.text, /Riya from Pune/);
+  assert.match(named.text, /Contains a link/);
+});
+
+test('fan notes go to the fans group, enquiries to the queries group', async () => {
+  process.env.TELEGRAM_BOT_TOKEN = 'TEST';
+  process.env.TELEGRAM_CHAT_ID = '-5202600651';
+  process.env.TELEGRAM_FANS_CHAT_ID = '-5413321156';
+  const ids = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => { ids.push(JSON.parse(opts.body).chat_id); return new Response('{"ok":true}'); };
+  await handler({ body: JSON.stringify({ payload: fanNote }) });
+  await handler({ body: JSON.stringify({ payload }) });
+  const unknown = await handler({ body: JSON.stringify({ payload: { form_name: 'other', data: {} } }) });
+  const bot = await handler({ body: JSON.stringify({ payload: { ...fanNote, data: { ...fanNote.data, 'bot-field': 'x' } } }) });
+  globalThis.fetch = realFetch;
+  assert.deepEqual(ids, ['-5413321156', '-5202600651']);
+  assert.equal(unknown.body, 'Ignored');
+  assert.equal(bot.body, 'Ignored');
+});
+
+test('fan note without its group id is kept in Netlify, not sent to the brand group', async () => {
+  process.env.TELEGRAM_BOT_TOKEN = 'TEST';
+  process.env.TELEGRAM_CHAT_ID = '-5202600651';
+  delete process.env.TELEGRAM_FANS_CHAT_ID;
+  const res = await handler({ body: JSON.stringify({ payload: fanNote }) });
   assert.match(res.body, /without Telegram/);
 });

@@ -34,9 +34,11 @@ npm run build    # static site in ./out
      For a group, add the bot to the group and use the group id (it starts with a minus sign).
      If Telegram later upgrades the group to a supergroup, alerts follow the new id automatically
      and the function log shows the new id to save here.
+   - `TELEGRAM_FANS_CHAT_ID`: the group that receives anonymous fan notes from `/notes/`
+     ("Nidhulogy Fans Msg", `-5413321156`). Same bot, different group.
 
    Then trigger a new deploy so the function picks them up.
-3. **Forms:** Netlify → Forms → enable form detection if it's off. The form is registered from `public/__forms.html`.
+3. **Forms:** Netlify → Forms → enable form detection if it's off. Both forms (`enquiry` and `fan-note`) are registered from `public/__forms.html`.
 4. **Domain:** Domain management → Add domain → `nidhulogy.in`. Copy the DNS records Netlify shows into GoDaddy
    (or point GoDaddy's nameservers to Netlify). HTTPS is issued automatically.
 5. **Test:** send an enquiry from the live site. It should arrive in Telegram within a few seconds,

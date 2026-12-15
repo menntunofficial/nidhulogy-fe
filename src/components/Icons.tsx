@@ -18,3 +18,5 @@ export const Download = ({ size }: P) => (<svg {...base(size)}><path d="M12 4v11
 export const User = ({ size }: P) => (<svg {...base(size)}><circle cx="12" cy="8" r="3.6" /><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4" /></svg>);
 export const Arrow = ({ size }: P) => (<svg {...base(size)}><path d="M5 12h14M13 6l6 6-6 6" /></svg>);
 export const Plus = ({ size }: P) => (<svg {...base(size)}><path d="M12 5v14M5 12h14" /></svg>);
+export const Plane = ({ size }: P) => (<svg {...base(size)}><path d="M21 3L3 10.5l7 2.5 2.5 7z" /><path d="M21 3L10 13" /></svg>);
+export const Mask = ({ size }: P) => (<svg {...base(size)}><path d="M3 8c3-1.5 6-1.5 9 0 3-1.5 6-1.5 9 0 0 5-3 9-6 9-1.6 0-2.4-1.5-3-3-.6 1.5-1.4 3-3 3-3 0-6-4-6-9z" /><circle cx="8" cy="11" r="1.2" /><circle cx="16" cy="11" r="1.2" /></svg>);

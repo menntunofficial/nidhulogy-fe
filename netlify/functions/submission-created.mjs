@@ -2,9 +2,11 @@
  * Runs automatically every time Netlify accepts a form submission (spam already filtered).
  * Sends the full enquiry to Telegram so nobody has to open Netlify.
  *
- * Needs two environment variables in Netlify (Site configuration → Environment variables):
- *   TELEGRAM_BOT_TOKEN  from @BotFather
- *   TELEGRAM_CHAT_ID    your chat id, or a group id (starts with -100…)
+ * Two forms, two Telegram groups, one bot. Set these in Netlify
+ * (Site configuration → Environment variables):
+ *   TELEGRAM_BOT_TOKEN       from @BotFather
+ *   TELEGRAM_CHAT_ID         brand enquiries  → "Nidhulogy App Queries"
+ *   TELEGRAM_FANS_CHAT_ID    anonymous fan notes → "Nidhulogy Fans Msg"
  */
 
 const esc = (v) =>
@@ -68,8 +70,27 @@ export function buildMessage(payload) {
   };
 }
 
-export async function sendToTelegram(payload, { token, chatId, fetchImpl = fetch } = {}) {
-  const msg = buildMessage(payload);
+/** Telegram text for one anonymous fan note. Only the name they chose and the note itself are sent. */
+export function buildFanMessage(payload) {
+  const d = payload?.data ?? {};
+  const from = String(d.name ?? '').trim().slice(0, 60);
+  const vibe = String(d.vibe ?? '').trim().slice(0, 40);
+  const note = String(d.message ?? '').trim().slice(0, 1000);
+  const lines = [`💌 <b>New fan note</b>${vibe ? ` · ${esc(vibe)}` : ''}`, ''];
+  lines.push(`🙈 <b>From:</b> ${from ? esc(from) : '<i>Anonymous</i>'}`, '', esc(note));
+  if (/(https?:\/\/|www\.|t\.me\/)/i.test(note)) lines.push('', '🔗 <i>Contains a link. Be careful before opening it.</i>');
+  lines.push('', `🕒 ${formatIST(payload?.created_at)}`);
+  return { text: lines.join('\n') };
+}
+
+/** Which group each form goes to. Unknown forms are ignored. */
+export const ROUTES = {
+  enquiry: { env: 'TELEGRAM_CHAT_ID', build: buildMessage },
+  'fan-note': { env: 'TELEGRAM_FANS_CHAT_ID', build: buildFanMessage },
+};
+
+export async function sendToTelegram(payload, { token, chatId, fetchImpl = fetch, build = buildMessage, envName = 'TELEGRAM_CHAT_ID' } = {}) {
+  const msg = build(payload);
   const send = (id) =>
     fetchImpl(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
@@ -84,7 +105,7 @@ export async function sendToTelegram(payload, { token, chatId, fetchImpl = fetch
     let newId = null;
     try { newId = JSON.parse(body)?.parameters?.migrate_to_chat_id ?? null; } catch {}
     if (!newId) throw new Error(`Telegram ${res.status}: ${body}`);
-    console.warn(`Telegram group was upgraded. Update TELEGRAM_CHAT_ID in Netlify to ${newId}.`);
+    console.warn(`Telegram group was upgraded. Update ${envName} in Netlify to ${newId}.`);
     res = await send(newId);
     if (!res.ok) throw new Error(`Telegram ${res.status}: ${await res.text()}`);
   }
@@ -92,24 +113,27 @@ export async function sendToTelegram(payload, { token, chatId, fetchImpl = fetch
 }
 
 export const handler = async (event) => {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
   let payload;
   try {
     payload = JSON.parse(event.body).payload;
   } catch {
     return { statusCode: 400, body: 'Bad payload' };
   }
-  if (payload?.form_name && payload.form_name !== 'enquiry') return { statusCode: 200, body: 'Ignored' };
+  const route = ROUTES[payload?.form_name || 'enquiry'];
+  if (!route) return { statusCode: 200, body: 'Ignored' };
+  if (payload?.data?.['bot-field']) return { statusCode: 200, body: 'Ignored' };
+
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env[route.env];
   if (!token || !chatId) {
-    console.error('TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not set; enquiry saved in Netlify only.');
+    console.error(`TELEGRAM_BOT_TOKEN or ${route.env} is not set; submission saved in Netlify only.`);
     return { statusCode: 200, body: 'Saved without Telegram' };
   }
   try {
-    await sendToTelegram(payload, { token, chatId });
+    await sendToTelegram(payload, { token, chatId, build: route.build, envName: route.env });
     return { statusCode: 200, body: 'Sent' };
   } catch (err) {
-    // The enquiry is still saved in Netlify Forms; log so it shows in the function logs.
+    // The submission is still saved in Netlify Forms; log so it shows in the function logs.
     console.error('Telegram send failed:', err.message);
     return { statusCode: 200, body: 'Saved; Telegram failed' };
   }

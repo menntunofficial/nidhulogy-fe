@@ -2,7 +2,7 @@ import Photo from '@/components/Photo';
 import { CtaBand, Marquee, RiseTitle, SectionHead } from '@/components/Blocks';
 import { Doodle, Heart, Polaroid, Sparkle } from '@/components/Decor';
 import { Arrow, Chat, Play } from '@/components/Icons';
-import { site } from '@/data/site';
+import { fanNotes, site } from '@/data/site';
 import { byId, byIds, byPick } from '@/lib/images';
 import { whatsappLink } from '@/lib/contact';
 
@@ -151,6 +151,20 @@ export default function Home() {
                 <Arrow size={20} />
               </a>
             ))}
+          </div>
+        </section>
+
+        {/* ---------- Fan notes teaser ---------- */}
+        <section className="notes-teaser glass tint-2 reveal" aria-labelledby="fan-title">
+          <Sparkle size={16} className="tw" style={{ top: 22, right: 28 }} />
+          <div>
+            <p className="ey">For her fans</p>
+            <h2 className="h2" id="fan-title">Say hi, <em>anonymously.</em></h2>
+            <p className="muted" style={{ marginTop: 10 }}>A compliment, a question, a biology doubt or an idea for her next video. No sign-up, no email: your note goes straight to Nidhi.</p>
+            <a className="btn btn-primary" href="/notes/" style={{ marginTop: 18 }}>Leave a note <Heart size={16} /></a>
+          </div>
+          <div className="stickies" aria-hidden="true">
+            {fanNotes.prompts.map((p, i) => <span key={p.label} className={`sticky s${i % 4}`}>{p.label}</span>)}
           </div>
         </section>
 

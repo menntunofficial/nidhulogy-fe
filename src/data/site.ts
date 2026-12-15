@@ -34,6 +34,7 @@ export const site = {
     { href: '/about/', label: 'About' },
     { href: '/collaborate/', label: 'Collaborate' },
     { href: '/contact/', label: 'Contact' },
+    { href: '/notes/', label: 'Fan notes' },
   ],
 
   // Numbers as she wants them shown, e.g. '48.2K'. null hides the stat.
@@ -274,3 +275,18 @@ export const site = {
 };
 
 export type Site = typeof site;
+
+
+/** The anonymous fan-notes page (/notes/). Edit the wording here. */
+export const fanNotes = {
+  vibes: ['💖 Love', '🌸 Compliment', '💡 Video idea', '🙋 Question', '📚 Biology doubt'],
+  // Sticky-note prompts. Tapping one picks its vibe and starts the note.
+  prompts: [
+    { vibe: '🌸 Compliment', label: 'a video you loved', start: 'The video I loved most was ' },
+    { vibe: '💡 Video idea', label: 'a place she should visit', start: 'You should visit ' },
+    { vibe: '📚 Biology doubt', label: 'a biology doubt', start: 'I never understood ' },
+    { vibe: '💡 Video idea', label: 'an idea for a reel', start: 'Reel idea: ' },
+  ],
+  maxLength: 1000,
+  cooldownSeconds: 45,
+};
