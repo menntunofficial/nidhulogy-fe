@@ -1,15 +1,22 @@
 import type { Metadata } from 'next';
+import { ld, pageGraph, pageMeta } from '@/lib/seo';
 import { site } from '@/data/site';
 
-export const metadata: Metadata = {
-  title: 'Privacy',
-  description: 'How enquiries and fan notes sent through nidhulogy.in are handled.',
-  alternates: { canonical: '/privacy/' },
+const seo = {
+  title: 'Privacy Policy',
+  description: 'How nidhulogy.in handles brand enquiries, anonymous fan notes, photos and UPI treats: what is collected, where it goes and how to have it deleted.',
+  path: '/privacy/',
+  shareTitle: 'Privacy · nidhulogy',
+  image: 'home',
+  imageAlt: 'nidhulogy',
 };
+
+export const metadata: Metadata = pageMeta(seo);
 
 export default function Privacy() {
   return (
     <div className="prose">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(pageGraph({ path: seo.path, name: 'Privacy policy', type: 'WebPage', description: seo.description, image: 'home' }))} />
       <a href="/" className="ey" style={{ textDecoration: 'none' }}>← Back to nidhulogy.in</a>
       <h1>Privacy note</h1>
       <p>This site has two forms: the brand enquiry form and the anonymous fan-notes form. Here is what happens to what you send.</p>

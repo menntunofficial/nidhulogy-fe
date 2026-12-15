@@ -1,15 +1,22 @@
 import type { Metadata } from 'next';
+import { ld, pageGraph, pageMeta, PERSON_ID } from '@/lib/seo';
 import Masonry from '@/components/Masonry';
 import Photo from '@/components/Photo';
 import { CtaBand, RiseTitle } from '@/components/Blocks';
 import { site } from '@/data/site';
 import { byIds } from '@/lib/images';
 
-export const metadata: Metadata = {
-  title: 'Portfolio',
-  description: 'Nidhi Dubey’s modeling and creator portfolio: mountains, street style, festive and ethnic looks, café moments and beauty close-ups.',
-  alternates: { canonical: '/portfolio/' },
+const seo = {
+  title: 'Modeling & Creator Portfolio',
+  description: 'Nidhi Dubey\'s modeling and creator portfolio: Himalayan travel, street style, festive and ethnic looks, café moments and beauty close-ups.',
+  path: '/portfolio/',
+  shareTitle: 'Nidhi Dubey · Portfolio',
+  shareDescription: 'Mountains, street style, festive looks and beauty close-ups. Six series, one face.',
+  image: 'portfolio',
+  imageAlt: 'Nidhi Dubey portfolio: snow peaks',
 };
+
+export const metadata: Metadata = pageMeta(seo);
 
 export default function Portfolio() {
   const series = site.series.map((s) => ({ ...s, list: byIds(s.photos) }));
@@ -17,6 +24,7 @@ export default function Portfolio() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(pageGraph({ path: seo.path, name: 'Portfolio', type: 'CollectionPage', description: seo.description, main: { mainEntity: { '@type': 'ImageGallery', name: 'Nidhi Dubey portfolio', image: series.flatMap((s) => s.list).map((p) => ({ '@type': 'ImageObject', contentUrl: `https://nidhulogy.in${p.files.full?.src ?? p.files.md?.src}`, caption: p.alt, creator: { '@id': PERSON_ID } })) } } }))} />
       <section className="wrap page-hero" aria-labelledby="ph-title">
         <p className="ey fade-up" style={{ ['--i' as string]: 0 }}>Portfolio · {total} photographs</p>
         <div id="ph-title" className="title-wrap"><RiseTitle text="Her work," accent="in series" /></div>

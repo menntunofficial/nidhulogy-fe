@@ -52,6 +52,17 @@ The QR codes are generated on the page from `treats` in `src/data/site.ts` (chan
 Phones get a "Pay in UPI app" button and "Save QR" (to scan from the gallery). Set `treats.wishlistUrl` to show a wishlist for physical gifts.
 A fan note can say "I'm also sending a treat"; Telegram shows it, but payments themselves only appear in her UPI app.
 
+## SEO and share previews
+
+- Every page sets its title, description, canonical link and its own share card through `pageMeta()` in `src/lib/seo.ts`.
+- Share cards live in `public/og/*.jpg` (1200x630). To redraw them after changing a title or photo:
+  `python3 scripts/og_cards.py . <folder with Fraunces.ttf, Manrope.ttf, Caveat.ttf>`
+- Structured data: Person and WebSite on every page, plus page types (ProfilePage, AboutPage, CollectionPage with the
+  image gallery, ContactPage, a services list and FAQ on Collaborate) and breadcrumbs.
+- The site address comes from Netlify's `URL` at build time, so links follow the primary domain automatically.
+- Google Search Console: add the property, choose the HTML tag method and paste its `content` value into
+  `site.googleSiteVerification` in `src/data/site.ts`; then submit `/sitemap.xml`.
+
 ## How enquiries work
 
 ```
