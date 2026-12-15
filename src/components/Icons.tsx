@@ -15,3 +15,6 @@ export const ChevronL = ({ size }: P) => (<svg {...base(size)}><path d="M15 6l-6
 export const Check = ({ size }: P) => (<svg {...base(size)} strokeWidth={2.4}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>);
 export const Play = ({ size = 18 }: P) => (<svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>);
 export const Download = ({ size }: P) => (<svg {...base(size)}><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>);
+export const User = ({ size }: P) => (<svg {...base(size)}><circle cx="12" cy="8" r="3.6" /><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4" /></svg>);
+export const Arrow = ({ size }: P) => (<svg {...base(size)}><path d="M5 12h14M13 6l6 6-6 6" /></svg>);
+export const Plus = ({ size }: P) => (<svg {...base(size)}><path d="M12 5v14M5 12h14" /></svg>);

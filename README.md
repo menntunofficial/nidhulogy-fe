@@ -8,7 +8,7 @@ Portfolio and booking site for **Nidhi Dubey (@nidhulogy)**: model, creator and 
 
 ## Edit the content
 
-Almost everything lives in **`src/data/site.ts`**: stats, measurements, contact details, brands, services, reels, YouTube videos and PDFs.
+Almost everything lives in **`src/data/site.ts`**: every page's text, portfolio series, stats, measurements, contact details, brands, services, process, FAQs, reels, YouTube videos and PDFs.
 A value left as `null` (or an empty list) hides that part of the site, so nothing unfinished shows.
 
 Photos live in `public/images/` and are listed in `src/data/images.json` (alt text, category, tier, crops).
@@ -55,8 +55,8 @@ If Telegram is down or the variables are missing, the enquiry is still saved in 
 ## Structure
 
 ```
-src/app/            pages: home, privacy, 404, sitemap, robots, manifest
-src/components/     header, gallery + lightbox, services, enquiry form, YouTube embed
+src/app/            pages: home, portfolio, about, collaborate, contact, privacy, 404, sitemap, robots, manifest
+src/components/     header, footer, bottom bar, masonry gallery + viewer, enquiry form, shared blocks, YouTube embed
 src/data/site.ts    all editable content
 src/data/images.json photo catalogue
 netlify/functions/  Telegram alert

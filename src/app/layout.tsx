@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { site } from '@/data/site';
+import SiteHeader from '@/components/SiteHeader';
+import SiteFooter from '@/components/SiteFooter';
+import BottomBar from '@/components/BottomBar';
+import Reveal from '@/components/Reveal';
 import './globals.css';
 
 const fraunces = localFont({
@@ -22,7 +26,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: `${site.name} · Model, creator and biology teacher | nidhulogy`,
-    template: `%s | nidhulogy`,
+    template: `%s · Nidhi Dubey | nidhulogy`,
   },
   description: site.description,
   keywords: ['Nidhi Dubey', 'nidhulogy', 'model', 'Indian creator', 'influencer', 'brand collaboration', 'biology teacher', 'travel creator'],
@@ -54,15 +58,23 @@ export const viewport: Viewport = {
 };
 
 // Sets the theme before the page paints: saved choice, else the phone's own setting.
-const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})()`;
+const themeScript = `(function(){document.documentElement.classList.remove('no-js');try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${fraunces.variable} ${manrope.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`no-js ${fraunces.variable} ${manrope.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        <div className="orbs" aria-hidden="true"><span /><span /><span /></div>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
+        <BottomBar />
+        <Reveal />
+      </body>
     </html>
   );
 }

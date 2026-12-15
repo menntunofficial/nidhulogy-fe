@@ -4,8 +4,6 @@ import { site } from '@/data/site';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: `${site.url}/`, changeFrequency: 'weekly', priority: 1 },
-    { url: `${site.url}/privacy/`, changeFrequency: 'yearly', priority: 0.2 },
-  ];
+  const pages: [string, number][] = [['/', 1], ['/portfolio/', 0.9], ['/about/', 0.8], ['/collaborate/', 0.9], ['/contact/', 0.8], ['/privacy/', 0.2]];
+  return pages.map(([p, priority]) => ({ url: `${site.url}${p}`, changeFrequency: 'monthly', priority }));
 }

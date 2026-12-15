@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function Privacy() {
   return (
-    <main className="prose">
+    <div className="prose">
       <a href="/" className="ey" style={{ textDecoration: 'none' }}>← Back to nidhulogy.in</a>
       <h1>Privacy note</h1>
       <p>This site has one form: the enquiry form. Here is what happens to what you send.</p>
@@ -24,6 +24,6 @@ export default function Privacy() {
         You can ask us to show, correct or delete what you sent at any time
         {site.contact.email ? <> by writing to <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></> : ' by replying to our message'}.
       </p>
-    </main>
+    </div>
   );
 }

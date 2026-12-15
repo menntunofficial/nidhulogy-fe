@@ -4,34 +4,37 @@ import { cardSources } from '@/lib/images';
 
 type Props = {
   photo: P;
-  variant?: 'card' | 'story' | 'square' | 'full';
+  /** card = 4:5 crop · natural = original shape · story = 9:16 · square · full = largest */
+  variant?: 'card' | 'natural' | 'story' | 'square' | 'full';
   sizes?: string;
   priority?: boolean;
   className?: string;
   style?: CSSProperties;
 };
 
-/** A responsive, lazy-loading photo with a blurred preview while it loads. */
+/** Responsive, lazy-loading photo with a blurred preview while it loads. */
 export default function Photo({ photo, variant = 'card', sizes = '50vw', priority, className, style }: Props) {
-  let src = '';
+  const f = photo.files;
+  let src: string;
   let srcSet: string | undefined;
-  let width = 0;
-  let height = 0;
+  let width: number;
+  let height: number;
 
   if (variant === 'card') {
     const { big, small } = cardSources(photo);
-    src = big.src;
+    ({ src, width, height } = big);
     srcSet = `${small.src} ${small.width}w, ${big.src} ${big.width}w`;
-    width = big.width;
-    height = big.height;
+  } else if (variant === 'natural') {
+    const md = f.md!, full = f.full!, th = f.thumb!;
+    ({ src, width, height } = md);
+    srcSet = `${th.src} ${th.width}w, ${md.src} ${md.width}w, ${full.src} ${full.width}w`;
   } else {
-    const f =
-      (variant === 'story' && (photo.files.story ?? photo.files.portrait)) ||
-      (variant === 'square' && (photo.files.square ?? photo.files.portrait)) ||
-      photo.files.full!;
-    src = f!.src;
-    width = f!.width;
-    height = f!.height;
+    const pick =
+      (variant === 'story' && (f.story ?? f.portrait)) ||
+      (variant === 'square' && (f.square ?? f.portrait)) ||
+      f.full!;
+    ({ src, width, height } = pick!);
+    if (variant === 'full') srcSet = `${f.md!.src} ${f.md!.width}w, ${f.full!.src} ${f.full!.width}w`;
   }
 
   return (

@@ -6,7 +6,6 @@ import { whatsappLink } from '@/lib/contact';
 import { Check } from './Icons';
 
 export const FORM_NAME = 'enquiry';
-export const PICK_EVENT = 'nidhulogy:pick-service';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -18,14 +17,11 @@ export default function EnquiryForm() {
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  // Service cards elsewhere on the page pre-select a service here.
+  // Links like /contact/?service=modeling arrive with that service selected.
   useEffect(() => {
-    const onPick = (e: Event) => {
-      const title = (e as CustomEvent<string>).detail;
-      setServices((s) => (s.includes(title) ? s : [...s, title]));
-    };
-    window.addEventListener(PICK_EVENT, onPick);
-    return () => window.removeEventListener(PICK_EVENT, onPick);
+    const id = new URLSearchParams(window.location.search).get('service');
+    const svc = site.services.find((s) => s.id === id);
+    if (svc) setServices([svc.title]);
   }, []);
 
   const toggle = (t: string) => setServices((s) => (s.includes(t) ? s.filter((x) => x !== t) : [...s, t]));
