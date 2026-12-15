@@ -3,7 +3,9 @@
 import { ChangeEvent, FormEvent, useEffect, useRef, useState } from 'react';
 import { fanNotes } from '@/data/site';
 import { Heart, Sparkle } from './Decor';
-import { Camera, Close, Mask, Plane } from './Icons';
+import { Camera, Close, Gift, Mask, Plane } from './Icons';
+import { GiftCard, TreatChips, choiceOf } from './TreatCard';
+import { rupees } from '@/lib/upi';
 
 export const FAN_FORM = 'fan-note';
 const LAST_SENT = 'fan-note-sent-at';
@@ -63,10 +65,12 @@ export default function FanNoteForm() {
   const [error, setError] = useState('');
   const [fileError, setFileError] = useState('');
   const [wait, setWait] = useState(0);
+  const [treatOn, setTreatOn] = useState(false);
+  const [treatId, setTreatId] = useState('chai');
   const noteRef = useRef<HTMLTextAreaElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
-  const sentWith = useRef<{ name: string; kind: string | null }>({ name: '', kind: null });
+  const sentWith = useRef<{ name: string; kind: string | null; treat: boolean }>({ name: '', kind: null, treat: false });
 
   // A short pause between notes keeps the inbox free of accidental double sends and floods.
   useEffect(() => {
@@ -81,6 +85,12 @@ export default function FanNoteForm() {
   }, [cooldownSeconds, status]);
 
   useEffect(() => { if (!anon) nameRef.current?.focus(); }, [anon]);
+
+  // Arriving from the treat page (/notes/?treat=chai) opens the letter with that treat ticked.
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get('treat');
+    if (t) { setTreatOn(true); setTreatId(choiceOf(t).id); }
+  }, []);
   useEffect(() => () => { if (att?.preview) URL.revokeObjectURL(att.preview); }, [att]);
 
   const pickPrompt = (p: (typeof prompts)[number]) => {
@@ -141,9 +151,13 @@ export default function FanNoteForm() {
     body.append('name', anon ? '' : name.trim().slice(0, 60));
     body.append('vibe', vibe);
     body.append('message', text.slice(0, maxLength));
+    if (treatOn) {
+      const c = choiceOf(treatId);
+      body.append('treat', c.amount ? `${c.label} · ${rupees(c.amount)}` : c.label);
+    }
     if (att) body.append('media', att.file, att.file.name);
 
-    sentWith.current = { name: anon ? '' : name.trim(), kind: att?.kind ?? null };
+    sentWith.current = { name: anon ? '' : name.trim(), kind: att?.kind ?? null, treat: treatOn };
     setProgress(0);
     setStatus('sending');
     try {
@@ -160,7 +174,7 @@ export default function FanNoteForm() {
   }
 
   if (status === 'sent') {
-    const { name: signed, kind } = sentWith.current;
+    const { name: signed, kind, treat } = sentWith.current;
     return (
       <div className="note-sent" role="status">
         <div className="envelope" aria-hidden="true">
@@ -174,6 +188,12 @@ export default function FanNoteForm() {
           It went straight to Nidhi{kind ? ` with your ${kind}` : ''}{signed ? `, signed “${signed}”` : ', with no name attached'}. Thank you for being kind.
         </p>
         <button type="button" className="btn btn-glass glass" onClick={() => setStatus('idle')}>Write another note</button>
+        {!treat && (
+          <a className="treat-nudge" href="/treat/">
+            <span aria-hidden="true">☕</span>
+            <span><b>Feeling generous?</b> You can also send her a little treat.</span>
+          </a>
+        )}
       </div>
     );
   }
@@ -245,6 +265,24 @@ export default function FanNoteForm() {
           </button>
         )}
         {fileError && <p className="err" role="alert">{fileError}</p>}
+      </div>
+
+      {/* Optional treat, sent over UPI alongside the note */}
+      <div className={`treat-box${treatOn ? ' on' : ''}`}>
+        <button type="button" className="treat-toggle" aria-expanded={treatOn} aria-controls="treat-panel" onClick={() => setTreatOn((v) => !v)}>
+          <span className="tt-icon"><Gift size={20} /></span>
+          <span className="tt-txt">
+            <b>{treatOn ? 'Sending a treat with this note' : 'Add a little treat'}</b>
+            <small>{treatOn ? 'pick one, pay by UPI, then send your note' : 'a chai, a book for class, or any amount'}</small>
+          </span>
+          <span className="tt-check" aria-hidden="true">{treatOn ? '✓' : '+'}</span>
+        </button>
+        {treatOn && (
+          <div id="treat-panel" className="treat-panel">
+            <TreatChips value={treatId} onChange={setTreatId} />
+            <GiftCard choice={choiceOf(treatId)} compact />
+          </div>
+        )}
       </div>
 
       <div className="sign">

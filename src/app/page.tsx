@@ -108,6 +108,7 @@ export default function Home() {
               <a className="btn btn-primary" href="/notes/">Write a note <HeartFill size={16} /></a>
               <span className="nt-media"><Camera size={16} /> photos &amp; videos welcome</span>
             </div>
+            <a className="nt-treat hand" href="/treat/">…or buy her a chai ☕</a>
           </div>
           <a className="mini-letter" href="/notes/" aria-hidden="true" tabIndex={-1}>
             <span className="tape tape-pink" />

@@ -17,6 +17,8 @@ export default function Privacy() {
       <p>Only what you type into the form: your name, brand, email or WhatsApp number, the services you are interested in, your budget, dates and message. The site does not use advertising cookies or trackers.</p>
       <h2>Fan notes</h2>
       <p>The fan-notes form asks only for your note, the kind of note, an optional photo or short video, and a name if you choose to add one. Photos are resized on your phone before sending, which also removes their location data. It does not ask for an email or phone number, and Nidhi sees only what you typed. Like any website, our host keeps standard technical logs for security and spam filtering. Please don&apos;t put private details in a note you want to keep anonymous.</p>
+      <h2>Treats</h2>
+      <p>The treat page shows Nidhi&apos;s UPI code. Payments happen entirely inside your own UPI app; this site never sees your bank or card details. Your UPI app may show her your name, as it does for any UPI payment.</p>
       <h2>Why</h2>
       <p>To reply to your enquiry and, if we work together, to plan the collaboration. We never sell your details or add you to a mailing list.</p>
       <h2>Where it goes</h2>

@@ -45,6 +45,13 @@ npm run build    # static site in ./out
 5. **Test:** send an enquiry from the live site. It should arrive in Telegram within a few seconds,
    and is also saved under Netlify → Forms.
 
+## Send a treat (/treat/)
+
+Fans pick a treat (₹51 chai up to ₹1,100 "next trip", or any amount) and pay over UPI to `nidhidubey15@ptyes`.
+The QR codes are generated on the page from `treats` in `src/data/site.ts` (change the UPI ID, amounts or wording there).
+Phones get a "Pay in UPI app" button and "Save QR" (to scan from the gallery). Set `treats.wishlistUrl` to show a wishlist for physical gifts.
+A fan note can say "I'm also sending a treat"; Telegram shows it, but payments themselves only appear in her UPI app.
+
 ## How enquiries work
 
 ```

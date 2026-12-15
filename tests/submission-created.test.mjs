@@ -185,3 +185,9 @@ test('video goes as sendVideo; a failed upload falls back to a link', async () =
   assert.equal(res.body, 'Sent');
   assert.deepEqual(methods, ['sendMessage', 'sendMessage']);
 });
+
+test('a note with a treat says so, without claiming it was paid', () => {
+  const { text } = buildFanMessage({ data: { message: 'thank you!', treat: '☕ A cutting chai · ₹51' } });
+  assert.match(text, /Also sending a treat:<\/b> ☕ A cutting chai · ₹51/);
+  assert.match(text, /Check the UPI app/);
+});

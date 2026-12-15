@@ -39,6 +39,11 @@ export default function Notes() {
             </li>
           ))}
         </ul>
+
+        <a className="treat-sticky reveal" href="/treat/">
+          <span className="ts-emoji" aria-hidden="true">☕</span>
+          <span><b>Want to say thanks with a treat?</b><small>A chai, a book for her class, or the next trip. Over UPI, in a tap.</small></span>
+        </a>
       </section>
 
       <section className="notes-form fade-up" style={{ ['--i' as string]: 4 }} aria-label="Write a note">

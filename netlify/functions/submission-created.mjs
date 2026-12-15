@@ -98,6 +98,8 @@ export function buildFanMessage(payload) {
   const lines = [`💌 <b>New fan note</b>${vibe ? ` · ${esc(vibe)}` : ''}`, ''];
   lines.push(`🙈 <b>From:</b> ${from ? esc(from) : '<i>Anonymous</i>'}`);
   if (note) lines.push('', esc(note));
+  const treat = String(d.treat ?? '').trim().slice(0, 80);
+  if (treat) lines.push('', `🎁 <b>Also sending a treat:</b> ${esc(treat)}`, '<i>Check the UPI app to see if it arrived.</i>');
   if (file) lines.push('', `📎 <i>${kindOf(file) === 'video' ? 'A video' : kindOf(file) === 'photo' ? 'A photo' : 'A file'} is attached below, blurred until you tap it.</i>`);
   if (/(https?:\/\/|www\.|t\.me\/)/i.test(note)) lines.push('', '🔗 <i>Contains a link. Be careful before opening it.</i>');
   lines.push('', `🕒 ${formatIST(payload?.created_at)}`);

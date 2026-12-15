@@ -893,3 +893,118 @@ textarea.inp { resize: vertical; min-height: 120px; }
 .fan-chip, .nav-desktop a.nav-note { background: linear-gradient(var(--chip-fill), var(--chip-fill)) padding-box, linear-gradient(120deg, #f08cb5, #c9b6f2, #ffbfa0) border-box; }
 .nav-desktop a.nav-note[aria-current='page'] { background: linear-gradient(color-mix(in srgb, var(--chip-fill) 80%, #f08cb5), color-mix(in srgb, var(--chip-fill) 80%, #f08cb5)) padding-box, linear-gradient(120deg, #f08cb5, #c9b6f2, #ffbfa0) border-box; }
 .fan-chip span:not(.fc-heart) { color: var(--fg); }
+
+/* =====================================================================
+   Send a treat (/treat/): café-menu card, gift card with UPI QR,
+   and the treat option inside the fan-note letter
+   ===================================================================== */
+.treat-page { display: grid; gap: 36px; padding-top: 48px; }
+.treat-head { display: grid; gap: 22px; align-items: center; }
+.th-copy { display: grid; gap: 16px; }
+.th-aside { margin: 0; font-size: 22px; color: var(--accent); rotate: -2deg; display: inline-flex; align-items: center; gap: 6px; }
+.th-photo { display: none; }
+
+.treat-layout { display: grid; gap: 28px; align-items: start; }
+.menu-card { position: relative; display: grid; gap: 4px; padding: 30px 16px 18px; border-radius: 10px 10px 24px 24px; background: var(--paper); color: var(--paper-ink); rotate: -0.8deg;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.06), 0 24px 60px var(--gshadow);
+  background-image: radial-gradient(circle at 1px 1px, rgba(166, 61, 110, 0.08) 1px, transparent 0); background-size: 14px 14px; }
+.menu-card .tape { top: -12px; }
+.menu-title { margin: 0; text-align: center; font-size: 36px; line-height: 1; color: #a63d6e; }
+.menu-sub { margin: 2px 0 12px; text-align: center; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #8a6f80; font-weight: 700; }
+.menu-item { display: grid; grid-template-columns: auto minmax(0, auto) 1fr auto; align-items: center; gap: 10px; padding: 12px; border-radius: 16px; border: 1.5px solid transparent;
+  background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; transition: background 0.2s, border-color 0.2s, transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.menu-item:hover { background: rgba(251, 217, 230, 0.45); }
+.menu-item[aria-checked='true'] { background: #fbd9e6; border-color: #d9578e; transform: scale(1.015) rotate(-0.4deg); }
+.menu-item:focus-visible { outline: 2px solid #d9578e; outline-offset: 2px; }
+.mi-emoji { font-size: 26px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: #fff; box-shadow: 0 4px 10px rgba(120, 60, 90, 0.12); }
+.mi-text { display: grid; gap: 1px; min-width: 0; }
+.mi-text b { font-size: 15px; }
+.mi-text small { font-family: var(--font-hand), cursive; font-size: 17px; color: #8a5d78; line-height: 1.1; }
+.mi-dots { align-self: end; margin-bottom: 9px; border-bottom: 2px dotted rgba(166, 61, 110, 0.35); min-width: 12px; }
+.mi-price { font-family: var(--font-display), Georgia, serif; font-weight: 600; font-size: 18px; color: #a63d6e; white-space: nowrap; }
+
+.treat-side { display: grid; gap: 14px; }
+.gift-card { position: relative; display: grid; gap: 12px; justify-items: center; text-align: center; padding: 30px 20px 22px; border-radius: 28px;
+  background: linear-gradient(160deg, #fbd9e6, #efe3fb 60%, #ffe6d8); color: #3b1838; box-shadow: 0 24px 60px var(--gshadow), inset 0 1px 0 rgba(255,255,255,0.8); }
+.gift-card .tape { top: -12px; }
+.gc-for { margin: 0; font-size: 24px; color: #a63d6e; display: inline-flex; align-items: center; gap: 6px; }
+.gc-for .heart { color: #d9578e; }
+.gc-choice { margin: 0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; justify-content: center; font-weight: 700; font-size: 16px; }
+.gc-choice b { font-family: var(--font-display), Georgia, serif; font-size: 26px; color: #a63d6e; }
+.gc-qr { position: relative; width: min(240px, 72vw); padding: 12px; border-radius: 22px; background: #fff; box-shadow: 0 12px 30px rgba(120, 60, 90, 0.18); animation: qr-in 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+.gc-qr .tw { color: #d9578e; }
+.upi-qr { display: block; width: 100%; height: auto; border-radius: 10px; }
+@keyframes qr-in { from { opacity: 0; transform: scale(0.92) rotate(-2deg); } }
+.gc-scan { margin: 0; font-size: 12px; color: #6f5466; font-weight: 600; }
+.gc-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; }
+.gift-card .btn-primary { background: #a63d6e; color: #fff; flex: 1 1 100%; }
+.gift-card .btn.soft { background: rgba(255,255,255,0.75); color: #3b1838; box-shadow: 0 4px 12px rgba(120, 60, 90, 0.12); font-size: 14px; padding: 10px 14px; }
+.gc-check { margin: 0; font-size: 12px; color: #6f5466; }
+.gift-card.compact { padding: 20px 14px 16px; border-radius: 20px; rotate: 0deg; box-shadow: 0 10px 24px rgba(120, 60, 90, 0.16); }
+.gift-card.compact .gc-qr { width: min(190px, 62vw); }
+.gift-card.compact .gc-for { font-size: 20px; }
+
+.sent-one { display: grid; gap: 2px; padding: 14px 18px; border-radius: 20px; text-decoration: none; color: var(--fg); transition: transform 0.3s; }
+.sent-one:hover { transform: translateY(-2px); }
+.sent-one .hand { font-size: 22px; color: var(--accent); line-height: 1; }
+.sent-one span:last-child { font-size: 14px; color: var(--muted); }
+
+.treat-steps { display: grid; gap: 12px; }
+.treat-steps .step { display: flex; gap: 14px; align-items: flex-start; }
+.treat-steps .step b { display: block; margin-bottom: 2px; }
+.wishlist { display: flex; gap: 14px; align-items: center; padding: 18px 20px; border-radius: 22px; text-decoration: none; color: var(--fg); }
+.wishlist svg { color: var(--accent); flex: 0 0 auto; }
+.treat-fine { text-align: center; max-width: 60ch; margin: 0 auto; }
+
+/* Treat option inside the letter */
+.treat-box { border-radius: 18px; border: 2px dashed #f0c7a8; background: #fff8f2; transition: border-color 0.2s, background 0.2s; }
+.treat-box.on { border-style: solid; border-color: #f3a9c6; background: #fff5f9; }
+.treat-toggle { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px; text-align: left; font: inherit; color: var(--ink); cursor: pointer; background: none; border: 0; border-radius: 16px; }
+.treat-toggle:focus-visible { outline: 2px solid #d9578e; outline-offset: 2px; }
+.tt-icon { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; background: linear-gradient(145deg, #ffb68f, #e0609a); rotate: 6deg; }
+.tt-txt { display: grid; gap: 2px; flex: 1; }
+.tt-txt b { font-size: 15px; }
+.tt-txt small { font-size: 12px; color: #8a6f80; }
+.tt-check { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; background: #fff; color: #a63d6e; box-shadow: 0 2px 6px rgba(120, 60, 90, 0.18); }
+.treat-box.on .tt-check { background: #a63d6e; color: #fff; }
+.treat-panel { display: grid; gap: 14px; padding: 0 12px 14px; animation: rise-in 0.35s ease both; }
+.treat-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tchip { font: inherit; font-size: 14px; font-weight: 700; padding: 8px 12px; border-radius: 999px; cursor: pointer; color: #3b1838; background: #fff; border: 1.5px solid #eed6df;
+  transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1), background 0.2s; }
+.tchip[aria-checked='true'] { background: #fbd9e6; border-color: #d9578e; transform: scale(1.05); }
+
+.treat-nudge { display: flex; gap: 10px; align-items: center; margin-top: 6px; padding: 12px 16px; border-radius: 18px; text-decoration: none; color: var(--fg); font-size: 14px; text-align: left;
+  background: linear-gradient(var(--chip-fill), var(--chip-fill)) padding-box, linear-gradient(120deg, #ffbfa0, #f08cb5) border-box; border: 1.5px solid transparent; }
+.treat-nudge > span:first-child { font-size: 22px; }
+
+/* Gentle links from fan notes and home */
+.treat-sticky { display: flex; gap: 12px; align-items: center; margin-top: 8px; padding: 14px 16px 16px; border-radius: 3px 3px 16px 3px; text-decoration: none;
+  background: #ffe9a8; color: #3b1838; rotate: -1.5deg; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16); transition: rotate 0.4s ease, translate 0.4s ease; }
+.treat-sticky:hover { rotate: 0deg; translate: 0 -3px; }
+.treat-sticky.reveal.in { transform: none; }
+.ts-emoji { font-size: 28px; }
+.treat-sticky b { display: block; font-size: 15px; }
+.treat-sticky small { font-size: 13px; color: #6b5160; }
+.nt-treat { font-size: 21px; color: var(--accent); text-decoration: none; margin-top: 2px; }
+.nt-treat:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (min-width: 640px) {
+  .menu-card { padding: 36px 26px 24px; }
+  .treat-steps { grid-template-columns: repeat(3, 1fr); }
+  .treat-steps .step { display: grid; }
+}
+@media (min-width: 960px) {
+  .treat-page { padding-top: 88px; gap: 56px; }
+  .treat-head { grid-template-columns: 1.4fr 1fr; }
+  .th-photo { display: block; max-width: 280px; justify-self: center; }
+  .treat-layout { grid-template-columns: 1.1fr 0.9fr; gap: 48px; }
+  .treat-side { position: sticky; top: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-card, .menu-item, .treat-sticky { rotate: 0deg !important; transform: none !important; }
+  .gc-qr, .treat-panel { animation: none; }
+}
+@media (max-width: 639px) {
+  .menu-item { grid-template-columns: auto 1fr auto; }
+  .mi-dots { display: none; }
+}

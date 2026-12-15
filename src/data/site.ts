@@ -35,6 +35,7 @@ export const site = {
     { href: '/collaborate/', label: 'Collaborate' },
     { href: '/contact/', label: 'Contact' },
     { href: '/notes/', label: 'Fan notes' },
+    { href: '/treat/', label: 'Send a treat' },
   ],
 
   // Numbers as she wants them shown, e.g. '48.2K'. null hides the stat.
@@ -292,4 +293,22 @@ export const fanNotes = {
   // Netlify accepts up to 8 MB per submission; keep a margin for the text fields.
   maxVideoMB: 7.5,
   photoMaxEdge: 1800,
+};
+
+/**
+ * "Send a treat" (/treat/): fans send Nidhi a small gift over UPI.
+ * upiId comes from her own payment QR. Edit amounts and wording freely.
+ */
+export const treats = {
+  upiId: 'nidhidubey15@ptyes',
+  payeeName: 'NIDHI DUBEY', // what UPI apps show, so fans know it's really her
+  note: 'A treat for Nidhi', // pre-filled payment note
+  menu: [
+    { id: 'chai', emoji: '☕', name: 'A cutting chai', line: 'for the next late-night edit', amount: 51 },
+    { id: 'cake', emoji: '🍰', name: 'Chai and cake', line: 'for a video that made your day', amount: 151 },
+    { id: 'book', emoji: '📚', name: 'A book for class', line: 'for her biology students', amount: 501 },
+    { id: 'trip', emoji: '🏔️', name: 'Towards the next trip', line: 'the next mountain vlog starts here', amount: 1100 },
+  ],
+  // Set to an Amazon or other wishlist link to let fans send physical gifts (her address stays private). null hides it.
+  wishlistUrl: null as string | null,
 };
