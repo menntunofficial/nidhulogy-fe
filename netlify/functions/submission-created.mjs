@@ -70,12 +70,24 @@ export function buildMessage(payload) {
 
 export async function sendToTelegram(payload, { token, chatId, fetchImpl = fetch } = {}) {
   const msg = buildMessage(payload);
-  const res = await fetchImpl(`https://api.telegram.org/bot${token}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: chatId, parse_mode: 'HTML', disable_web_page_preview: true, ...msg }),
-  });
-  if (!res.ok) throw new Error(`Telegram ${res.status}: ${await res.text()}`);
+  const send = (id) =>
+    fetchImpl(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: id, parse_mode: 'HTML', disable_web_page_preview: true, ...msg }),
+    });
+
+  let res = await send(chatId);
+  if (!res.ok) {
+    const body = await res.text();
+    // A group that Telegram upgrades to a supergroup gets a new id; follow it so alerts keep arriving.
+    let newId = null;
+    try { newId = JSON.parse(body)?.parameters?.migrate_to_chat_id ?? null; } catch {}
+    if (!newId) throw new Error(`Telegram ${res.status}: ${body}`);
+    console.warn(`Telegram group was upgraded. Update TELEGRAM_CHAT_ID in Netlify to ${newId}.`);
+    res = await send(newId);
+    if (!res.ok) throw new Error(`Telegram ${res.status}: ${await res.text()}`);
+  }
   return res;
 }
 

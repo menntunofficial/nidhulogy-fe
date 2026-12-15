@@ -65,6 +65,25 @@ test('handler sends to Telegram with env vars and survives failures', async () =
   globalThis.fetch = realFetch;
 });
 
+test('follows a group that Telegram upgraded to a supergroup', async () => {
+  process.env.TELEGRAM_BOT_TOKEN = 'TEST';
+  process.env.TELEGRAM_CHAT_ID = '-5202600651';
+  const ids = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const id = JSON.parse(opts.body).chat_id;
+    ids.push(id);
+    if (id === '-5202600651') {
+      return new Response(JSON.stringify({ ok: false, error_code: 400, description: 'Bad Request: group chat was upgraded to a supergroup chat', parameters: { migrate_to_chat_id: -1001234567890 } }), { status: 400 });
+    }
+    return new Response('{"ok":true}');
+  };
+  const res = await handler({ body: JSON.stringify({ payload }) });
+  globalThis.fetch = realFetch;
+  assert.equal(res.body, 'Sent');
+  assert.deepEqual(ids, ['-5202600651', -1001234567890]);
+});
+
 test('handler without env vars does not crash', async () => {
   delete process.env.TELEGRAM_BOT_TOKEN;
   const res = await handler({ body: JSON.stringify({ payload }) });

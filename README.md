@@ -31,7 +31,9 @@ npm run build    # static site in ./out
    - `TELEGRAM_BOT_TOKEN`: from @BotFather
    - `TELEGRAM_CHAT_ID`: send your bot a message, open
      `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy the number after `"chat":{"id":`.
-     For a group, add the bot to the group and use the group's id (starts with `-100`).
+     For a group, add the bot to the group and use the group id (it starts with a minus sign).
+     If Telegram later upgrades the group to a supergroup, alerts follow the new id automatically
+     and the function log shows the new id to save here.
 
    Then trigger a new deploy so the function picks them up.
 3. **Forms:** Netlify → Forms → enable form detection if it's off. The form is registered from `public/__forms.html`.
