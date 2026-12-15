@@ -19,7 +19,8 @@ export default function Portfolio() {
     <>
       <section className="wrap page-hero" aria-labelledby="ph-title">
         <p className="ey fade-up" style={{ ['--i' as string]: 0 }}>Portfolio · {total} photographs</p>
-        <div id="ph-title"><RiseTitle text="Her work," accent="in series" /></div>
+        <div id="ph-title" className="title-wrap"><RiseTitle text="Her work," accent="in series" /></div>
+        <p className="hand hero-tip fade-up" style={{ ['--i' as string]: 4 }} aria-hidden="true">tap any photo to see it big</p>
         <p className="lead fade-up" style={{ ['--i' as string]: 3 }}>
           Six stories, one face. Each series shows a different side of what Nidhi brings to a brand: the mountains,
           the city, festive wear, quiet café mornings, rivers and the glow after dark. Tap any photo to see it full screen.

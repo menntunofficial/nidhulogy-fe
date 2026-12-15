@@ -74,7 +74,7 @@ export default function Collaborate() {
           <SectionHead kicker="How it works" title="From brief to" accent="published" id="process-title" />
           <ol className="process">
             {site.process.map((p, i) => (
-              <li key={p.title} className="step glass reveal" style={{ ['--d' as string]: `${i * 90}ms` }}>
+              <li key={p.title} className={`step glass reveal tint-${i + 1}`} style={{ ['--d' as string]: `${i * 90}ms` }}>
                 <span className="step-n">{i + 1}</span>
                 <h3>{p.title}</h3>
                 <p>{p.line}</p>

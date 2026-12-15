@@ -62,8 +62,17 @@ export default function SiteHeader() {
           ))}
         </nav>
         <div className="top-actions">
-          <button type="button" className="icon-btn soft" onClick={toggle} aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}>
-            {theme === 'light' ? <Moon /> : <Sun />}
+          <button
+            type="button"
+            role="switch"
+            aria-checked={theme === 'dark'}
+            aria-label="Dark mode"
+            className="theme-switch"
+            onClick={toggle}
+            data-state={theme ?? 'dark'}
+          >
+            <span className="ts-track" aria-hidden="true"><Sun size={14} /><Moon size={14} /></span>
+            <span className="ts-knob" aria-hidden="true">{theme === 'light' ? <Sun size={14} /> : <Moon size={14} />}</span>
           </button>
           <button type="button" className="icon-btn soft menu-btn" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}>
             <Menu />

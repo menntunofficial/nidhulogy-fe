@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import EnquiryForm from '@/components/EnquiryForm';
 import Photo from '@/components/Photo';
 import { RiseTitle } from '@/components/Blocks';
+import { Heart, Polaroid } from '@/components/Decor';
 import { Chat, Mail } from '@/components/Icons';
 import { site } from '@/data/site';
 import { byId } from '@/lib/images';
@@ -31,8 +32,8 @@ export default function Contact() {
           Modeling, ad shoots, Instagram and YouTube collaborations or paid ads. Share as much or as little as you have; a rough idea is a fine place to start.
         </p>
 
-        <div className="ct-photo reveal-img">
-          <Photo photo={byId('chai-cafe-pink')} sizes="(min-width: 960px) 34vw, 92vw" />
+        <div className="ct-photo">
+          <Polaroid photo={byId('chai-cafe-pink')} caption={<>let&apos;s talk over chai <Heart size={14} /></>} tilt={-3} tape="peach" sizes="(min-width: 960px) 30vw, 80vw" />
         </div>
 
         <div className="after glass reveal">

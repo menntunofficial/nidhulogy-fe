@@ -1,5 +1,6 @@
 import Photo from '@/components/Photo';
 import { CtaBand, Marquee, RiseTitle, SectionHead } from '@/components/Blocks';
+import { Doodle, Heart, Polaroid, Sparkle } from '@/components/Decor';
 import { Arrow, Chat, Play } from '@/components/Icons';
 import { site } from '@/data/site';
 import { byId, byIds, byPick } from '@/lib/images';
@@ -34,7 +35,11 @@ export default function Home() {
       <section className="wrap hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="ey fade-up" style={{ ['--i' as string]: 0 }}>{site.roles.join(' · ')}</p>
-          <div id="hero-title"><RiseTitle text="Nidhi" accent="Dubey" /></div>
+          <div id="hero-title" className="title-wrap">
+            <RiseTitle text="Nidhi" accent="Dubey" />
+            <Sparkle size={26} className="tw" style={{ top: '-6%', right: '8%' }} />
+            <Sparkle size={14} className="tw" style={{ top: '38%', right: '-2%', ['--tw' as string]: '1.1s' }} />
+          </div>
           <p className="lead fade-up" style={{ ['--i' as string]: 3 }}>{site.tagline}</p>
           <div className="hero-cta fade-up" style={{ ['--i' as string]: 4 }}>
             <a href="/contact/" className="btn btn-primary">Book a collab <Arrow size={18} /></a>
@@ -56,11 +61,12 @@ export default function Home() {
         <div className="hero-stage">
           <div className="hero-media main">
             <Photo photo={hero} priority sizes="(min-width: 960px) 40vw, 92vw" />
-            <div className="badge glass"><i />{site.openForCollabs}</div>
+            <div className="badge sticker"><i />{site.openForCollabs}</div>
           </div>
-          <div className="hero-media float" aria-hidden="true">
-            <Photo photo={heroAlt} sizes="200px" />
+          <div className="hero-float" aria-hidden="true">
+            <Polaroid photo={heroAlt} caption={<>pink days <Heart size={14} /></>} tilt={-6} tape="lilac" sizes="220px" className="in" />
           </div>
+          <p className="hero-hello hand" aria-hidden="true">hi, it&apos;s me!<Doodle /></p>
           <div className="hero-note glass" aria-hidden="true">
             <span className="ey">Now booking</span>
             <span>Shoots · Reels · YouTube</span>
@@ -80,8 +86,8 @@ export default function Home() {
             <a className="link-arrow" href="/about/">Read her story <Arrow size={16} /></a>
           </div>
           <div className="intro-photos" aria-hidden="true">
-            <div className="ip ip1 reveal-img"><Photo photo={byId('floral-dress-sky-balcony')} sizes="(min-width: 960px) 22vw, 45vw" /></div>
-            <div className="ip ip2 reveal-img" style={{ ['--d' as string]: '120ms' }}><Photo photo={byId('red-anarkali-balcony')} sizes="(min-width: 960px) 22vw, 45vw" /></div>
+            <Polaroid photo={byId('floral-dress-sky-balcony')} caption="chasing clouds" tilt={-4} tape="pink" sizes="(min-width: 960px) 22vw, 45vw" className="ip1" />
+            <Polaroid photo={byId('red-anarkali-balcony')} caption={<>festive feels <Heart size={13} /></>} tilt={5} tape="peach" sizes="(min-width: 960px) 22vw, 45vw" className="ip2" delay="140ms" />
           </div>
         </section>
 
@@ -90,7 +96,7 @@ export default function Home() {
           <SectionHead kicker="What she creates" title="One creator," accent="four worlds" id="pillars-title" />
           <div className="pillars">
             {site.home.pillars.map((p, i) => (
-              <article key={p.title} className="pillar glass reveal" style={{ ['--d' as string]: `${i * 80}ms` }}>
+              <article key={p.title} className={`pillar glass reveal tint-${i + 1}`} style={{ ['--d' as string]: `${i * 80}ms` }}>
                 <span className="pillar-num">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{p.title}</h3>
                 <p>{p.line}</p>
@@ -105,7 +111,7 @@ export default function Home() {
 
         {/* ---------- Featured work ---------- */}
         <section aria-labelledby="featured-title">
-          <SectionHead kicker="Portfolio" title="Selected" accent="work" id="featured-title"
+          <SectionHead kicker="Portfolio" title="Selected" accent="work" id="featured-title" note="a few of my favourites"
             intro="Beauty close-ups, festive looks, street style and the mountains: a few favourites from her portfolio." />
           <div className="featured">
             {featured.map((p, i) => (

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Photo from '@/components/Photo';
 import { CtaBand, RiseTitle, SectionHead } from '@/components/Blocks';
+import { Heart, Polaroid, Sparkle } from '@/components/Decor';
 import { site } from '@/data/site';
 import { byId, byPick } from '@/lib/images';
 
@@ -26,16 +27,18 @@ export default function About() {
             {a.chips.map((c) => <span key={c} className="tag soft">{c}</span>)}
           </div>
         </div>
-        <div className="ah-photo reveal-img">
-          <Photo photo={portrait} variant="square" priority sizes="(min-width: 960px) 40vw, 92vw" />
+        <div className="ah-photo">
+          <Polaroid photo={portrait} variant="square" priority caption={<>city lights &amp; me <Heart size={14} /></>} tilt={3} tape="lilac" sizes="(min-width: 960px) 36vw, 86vw" className="in" />
+          <Sparkle size={24} className="tw" style={{ top: '4%', left: '-2%' }} />
+          <Sparkle size={14} className="tw" style={{ bottom: '16%', right: '-3%', ['--tw' as string]: '1s' }} />
         </div>
       </section>
 
       <div className="wrap stack">
         {a.chapters.map((c, i) => (
           <section key={c.title} className={`chapter${i % 2 ? ' flip' : ''}`} aria-labelledby={`ch-${i}`}>
-            <div className="ch-photo reveal-img parallax">
-              <Photo photo={byId(c.photo)} sizes="(min-width: 960px) 42vw, 92vw" />
+            <div className="ch-photo">
+              <Polaroid photo={byId(c.photo)} caption={c.kicker.toLowerCase()} tilt={i % 2 ? 3 : -3} tape={(['pink', 'lilac', 'peach', 'pink'] as const)[i]} sizes="(min-width: 960px) 38vw, 86vw" />
             </div>
             <div className="ch-text reveal">
               <p className="ey">{String(i + 1).padStart(2, '0')} · {c.kicker}</p>
@@ -59,7 +62,7 @@ export default function About() {
           <SectionHead kicker="How she works" title="What brands can" accent="count on" id="values-title" />
           <div className="values">
             {a.values.map((v, i) => (
-              <article key={v.title} className="value glass reveal" style={{ ['--d' as string]: `${i * 80}ms` }}>
+              <article key={v.title} className={`value glass reveal tint-${i + 1}`} style={{ ['--d' as string]: `${i * 80}ms` }}>
                 <h3>{v.title}</h3>
                 <p>{v.line}</p>
               </article>

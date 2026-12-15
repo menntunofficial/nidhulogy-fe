@@ -4,7 +4,7 @@ import { site } from '@/data/site';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import BottomBar from '@/components/BottomBar';
-import Reveal from '@/components/Reveal';
+import Effects from '@/components/Effects';
 import './globals.css';
 
 const fraunces = localFont({
@@ -13,6 +13,12 @@ const fraunces = localFont({
     { path: '../fonts/Fraunces-Italic.woff2', style: 'italic', weight: '300 600' },
   ],
   variable: '--font-display',
+  display: 'swap',
+});
+
+const caveat = localFont({
+  src: [{ path: '../fonts/Caveat.woff2', style: 'normal', weight: '500 700' }],
+  variable: '--font-hand',
   display: 'swap',
 });
 
@@ -46,6 +52,9 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   manifest: '/manifest.webmanifest',
+  authors: [{ name: 'Menntun Technologies Private Limited' }],
+  creator: 'Menntun Technologies Private Limited',
+  publisher: 'Menntun Technologies Private Limited',
 };
 
 export const viewport: Viewport = {
@@ -62,18 +71,19 @@ const themeScript = `(function(){document.documentElement.classList.remove('no-j
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`no-js ${fraunces.variable} ${manrope.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`no-js ${fraunces.variable} ${manrope.variable} ${caveat.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <div className="orbs" aria-hidden="true"><span /><span /><span /></div>
+        <div className="grain" aria-hidden="true" />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
         <BottomBar />
-        <Reveal />
+        <Effects />
       </body>
     </html>
   );

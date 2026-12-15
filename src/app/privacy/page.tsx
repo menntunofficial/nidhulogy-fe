@@ -19,6 +19,8 @@ export default function Privacy() {
       <p>To reply to your enquiry and, if we work together, to plan the collaboration. We never sell your details or add you to a mailing list.</p>
       <h2>Where it goes</h2>
       <p>The form is processed by Netlify, which hosts this site, and a copy is sent as a private message to Nidhi&apos;s team on Telegram. Enquiries are deleted when they are no longer needed.</p>
+      <h2>Who runs this site</h2>
+      <p>nidhulogy.in is designed, developed and maintained by Menntun Technologies Private Limited for Nidhi Dubey.</p>
       <h2>Your choices</h2>
       <p>
         You can ask us to show, correct or delete what you sent at any time
