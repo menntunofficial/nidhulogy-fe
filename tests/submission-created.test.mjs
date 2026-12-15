@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildMessage, handler, waNumber } from '../netlify/functions/submission-created.mjs';
+import { buildFanMessage, buildMessage, fileInfo, handler, waNumber } from '../netlify/functions/submission-created.mjs';
 
 const payload = {
   form_name: 'enquiry',
@@ -65,8 +65,129 @@ test('handler sends to Telegram with env vars and survives failures', async () =
   globalThis.fetch = realFetch;
 });
 
+test('follows a group that Telegram upgraded to a supergroup', async () => {
+  process.env.TELEGRAM_BOT_TOKEN = 'TEST';
+  process.env.TELEGRAM_CHAT_ID = '-5202600651';
+  const ids = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    const id = JSON.parse(opts.body).chat_id;
+    ids.push(id);
+    if (id === '-5202600651') {
+      return new Response(JSON.stringify({ ok: false, error_code: 400, description: 'Bad Request: group chat was upgraded to a supergroup chat', parameters: { migrate_to_chat_id: -1001234567890 } }), { status: 400 });
+    }
+    return new Response('{"ok":true}');
+  };
+  const res = await handler({ body: JSON.stringify({ payload }) });
+  globalThis.fetch = realFetch;
+  assert.equal(res.body, 'Sent');
+  assert.deepEqual(ids, ['-5202600651', -1001234567890]);
+});
+
 test('handler without env vars does not crash', async () => {
   delete process.env.TELEGRAM_BOT_TOKEN;
   const res = await handler({ body: JSON.stringify({ payload }) });
   assert.match(res.body, /without Telegram/);
+});
+
+const fanNote = {
+  form_name: 'fan-note',
+  created_at: '2026-12-16T03:00:00.000Z',
+  data: { name: '', vibe: '🌸 Compliment', message: 'Your <b>Kedarnath</b> vlog made my day & my mom cried', ip: '1.2.3.4', user_agent: 'Mozilla', referrer: 'https://instagram.com', page: 'x' },
+};
+
+test('fan note shows only the chosen name, vibe and note, never technical details', () => {
+  const { text, reply_markup } = buildFanMessage(fanNote);
+  assert.match(text, /New fan note<\/b> · 🌸 Compliment/);
+  assert.match(text, /<i>Anonymous<\/i>/);
+  assert.match(text, /Your &lt;b&gt;Kedarnath&lt;\/b&gt; vlog made my day &amp; my mom cried/);
+  assert.doesNotMatch(text, /1\.2\.3\.4|Mozilla|instagram\.com/);
+  assert.equal(reply_markup, undefined);
+  const named = buildFanMessage({ data: { name: 'Riya from Pune', message: 'see www.spam.example' } });
+  assert.match(named.text, /Riya from Pune/);
+  assert.match(named.text, /Contains a link/);
+});
+
+test('fan notes go to the fans group, enquiries to the queries group', async () => {
+  process.env.TELEGRAM_BOT_TOKEN = 'TEST';
+  process.env.TELEGRAM_CHAT_ID = '-5202600651';
+  process.env.TELEGRAM_FANS_CHAT_ID = '-5413321156';
+  const ids = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => { ids.push(JSON.parse(opts.body).chat_id); return new Response('{"ok":true}'); };
+  await handler({ body: JSON.stringify({ payload: fanNote }) });
+  await handler({ body: JSON.stringify({ payload }) });
+  const unknown = await handler({ body: JSON.stringify({ payload: { form_name: 'other', data: {} } }) });
+  const bot = await handler({ body: JSON.stringify({ payload: { ...fanNote, data: { ...fanNote.data, 'bot-field': 'x' } } }) });
+  globalThis.fetch = realFetch;
+  assert.deepEqual(ids, ['-5413321156', '-5202600651']);
+  assert.equal(unknown.body, 'Ignored');
+  assert.equal(bot.body, 'Ignored');
+});
+
+test('fan note without its group id is kept in Netlify, not sent to the brand group', async () => {
+  process.env.TELEGRAM_BOT_TOKEN = 'TEST';
+  process.env.TELEGRAM_CHAT_ID = '-5202600651';
+  delete process.env.TELEGRAM_FANS_CHAT_ID;
+  const res = await handler({ body: JSON.stringify({ payload: fanNote }) });
+  assert.match(res.body, /without Telegram/);
+});
+
+const withPhoto = {
+  ...fanNote,
+  data: { ...fanNote.data, media: { url: 'https://files.netlify.example/abc.jpg?sig=1', filename: 'note.jpg', type: 'image/jpeg', size: 120000 } },
+};
+
+test('attachment details are read from either an object or a bare URL', () => {
+  assert.equal(fileInfo(withPhoto.data.media).type, 'image/jpeg');
+  assert.equal(fileInfo('https://x.example/a.mp4').url, 'https://x.example/a.mp4');
+  assert.equal(fileInfo('javascript:alert(1)'), null);
+  assert.equal(fileInfo(''), null);
+  assert.match(buildFanMessage(withPhoto).text, /A photo is attached below, blurred/);
+});
+
+test('photo is sent blurred, as a reply to the note, in the fans group', async () => {
+  process.env.TELEGRAM_BOT_TOKEN = 'TEST';
+  process.env.TELEGRAM_FANS_CHAT_ID = '-5413321156';
+  const calls = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, opts) => {
+    if (url.startsWith('https://files.netlify.example/')) return new Response(new Uint8Array([255, 216, 255]));
+    const method = url.split('/').pop();
+    const fields = opts.body instanceof FormData ? Object.fromEntries([...opts.body].map(([k, v]) => [k, typeof v === 'string' ? v : `blob:${v.type}`])) : JSON.parse(opts.body);
+    calls.push([method, fields]);
+    return new Response(JSON.stringify({ ok: true, result: { message_id: 77 } }));
+  };
+  const res = await handler({ body: JSON.stringify({ payload: withPhoto }) });
+  globalThis.fetch = realFetch;
+  assert.equal(res.body, 'Sent');
+  assert.deepEqual(calls.map((c) => c[0]), ['sendMessage', 'sendPhoto']);
+  const photo = calls[1][1];
+  assert.equal(photo.chat_id, '-5413321156');
+  assert.equal(photo.has_spoiler, 'true');
+  assert.equal(photo.photo, 'blob:image/jpeg');
+  assert.equal(JSON.parse(photo.reply_parameters).message_id, 77);
+});
+
+test('video goes as sendVideo; a failed upload falls back to a link', async () => {
+  process.env.TELEGRAM_BOT_TOKEN = 'TEST';
+  process.env.TELEGRAM_FANS_CHAT_ID = '-5413321156';
+  const methods = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    if (url.startsWith('https://files.netlify.example/')) return new Response('gone', { status: 403 });
+    methods.push(url.split('/').pop());
+    return new Response(JSON.stringify({ ok: true, result: { message_id: 5 } }));
+  };
+  const vid = { ...fanNote, data: { ...fanNote.data, media: { url: 'https://files.netlify.example/v.mov', filename: 'v.mov', type: 'video/quicktime' } } };
+  const res = await handler({ body: JSON.stringify({ payload: vid }) });
+  globalThis.fetch = realFetch;
+  assert.equal(res.body, 'Sent');
+  assert.deepEqual(methods, ['sendMessage', 'sendMessage']);
+});
+
+test('a note with a treat says so, without claiming it was paid', () => {
+  const { text } = buildFanMessage({ data: { message: 'thank you!', treat: '☕ A cutting chai · ₹51' } });
+  assert.match(text, /Also sending a treat:<\/b> ☕ A cutting chai · ₹51/);
+  assert.match(text, /Check the UPI app/);
 });

@@ -15,3 +15,12 @@ export const ChevronL = ({ size }: P) => (<svg {...base(size)}><path d="M15 6l-6
 export const Check = ({ size }: P) => (<svg {...base(size)} strokeWidth={2.4}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>);
 export const Play = ({ size = 18 }: P) => (<svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>);
 export const Download = ({ size }: P) => (<svg {...base(size)}><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>);
+export const User = ({ size }: P) => (<svg {...base(size)}><circle cx="12" cy="8" r="3.6" /><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4" /></svg>);
+export const Arrow = ({ size }: P) => (<svg {...base(size)}><path d="M5 12h14M13 6l6 6-6 6" /></svg>);
+export const Plus = ({ size }: P) => (<svg {...base(size)}><path d="M12 5v14M5 12h14" /></svg>);
+export const Plane = ({ size }: P) => (<svg {...base(size)}><path d="M21 3L3 10.5l7 2.5 2.5 7z" /><path d="M21 3L10 13" /></svg>);
+export const Mask = ({ size }: P) => (<svg {...base(size)}><path d="M3 8c3-1.5 6-1.5 9 0 3-1.5 6-1.5 9 0 0 5-3 9-6 9-1.6 0-2.4-1.5-3-3-.6 1.5-1.4 3-3 3-3 0-6-4-6-9z" /><circle cx="8" cy="11" r="1.2" /><circle cx="16" cy="11" r="1.2" /></svg>);
+export const Camera = ({ size }: P) => (<svg {...base(size)}><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z" /><circle cx="12" cy="13.3" r="3.4" /></svg>);
+export const HeartFill = ({ size = 20 }: P) => (<svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.4C.9 8 3 4 6.9 4c2.2 0 3.7 1.2 5.1 3 1.4-1.8 2.9-3 5.1-3C21 4 23.1 8 21.6 11.6 19.5 16.4 12 21 12 21z" fill="currentColor" /></svg>);
+export const Copy = ({ size }: P) => (<svg {...base(size)}><rect x="8" y="8" width="12" height="12" rx="3" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg>);
+export const Gift = ({ size }: P) => (<svg {...base(size)}><rect x="3.5" y="9" width="17" height="11" rx="2" /><path d="M2.5 9h19v-3h-19zM12 6v14M12 6c-1.5-3-5-3.5-5-1.2C7 6 9.5 6 12 6zm0 0c1.5-3 5-3.5 5-1.2C17 6 14.5 6 12 6z" /></svg>);

@@ -1,34 +1,18 @@
-import Header from '@/components/Header';
 import Photo from '@/components/Photo';
-import Gallery from '@/components/Gallery';
-import Services from '@/components/Services';
-import EnquiryForm from '@/components/EnquiryForm';
-import YouTube from '@/components/YouTube';
-import Reveal from '@/components/Reveal';
-import { Chat, Download, Grid, Home as HomeIcon, Mail, Play, Spark } from '@/components/Icons';
-import { site } from '@/data/site';
-import { byId, byPick } from '@/lib/images';
-import { mailLink, whatsappLink } from '@/lib/contact';
+import { CtaBand, Marquee, RiseTitle, SectionHead } from '@/components/Blocks';
+import { Doodle, Heart, Polaroid, Sparkle } from '@/components/Decor';
+import { Arrow, Camera, Chat, HeartFill, Play } from '@/components/Icons';
+import { fanNotes, site } from '@/data/site';
+import { byId, byIds, byPick } from '@/lib/images';
+import { whatsappLink } from '@/lib/contact';
 
-export default function Page() {
+export default function Home() {
   const hero = byPick('hero-mobile')!;
-  const aboutFace = byPick('about-avatar')!;
-  const aboutPhoto = byPick('hero-desktop')!;
+  const heroAlt = byId('pink-maxi-arch');
   const reelCover = byPick('reel-cover')!;
+  const featured = byIds(site.home.featured);
   const wa = whatsappLink();
-  const mail = mailLink();
   const { stats } = site;
-  const measurements = Object.entries(site.measurements).filter(([, v]) => v);
-  const about = site.about.paragraphs.length ? site.about.paragraphs : site.about.fallback;
-
-  const reelCards = site.reels.length
-    ? site.reels.map((r) => ({ href: r.url, title: r.title, photo: byId(r.cover) }))
-    : [
-        { href: site.social.instagram, title: 'Kedarnath, in a beanie', photo: byId('kedarnath-beanie-smile') },
-        { href: site.social.instagram, title: 'Ghats and blue prints', photo: byId('ghat-boat-ethnic-portrait') },
-        { href: site.social.instagram, title: 'Lantern-lit evenings', photo: byId('orange-fringe-dress-night') },
-        { href: site.social.instagram, title: 'Red anarkali days', photo: byId('red-anarkali-car-sunglasses') },
-      ];
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -45,203 +29,167 @@ export default function Page() {
 
   return (
     <>
-      <a className="skip" href="#main">Skip to content</a>
-      <div className="orbs" aria-hidden="true"><span /><span /><span /></div>
-      <Header />
-      <Reveal />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <main id="main" className="wrap">
-        {/* ---------- Hero ---------- */}
-        <section id="top" className="hero" aria-labelledby="hero-title">
-          <div className="hero-media">
-            <Photo photo={hero} priority sizes="(min-width: 960px) 45vw, 100vw" />
-            <div className="badge glass"><i />{site.openForCollabs}</div>
-            <div className="hero-panel glass">
-              <p className="ey">{site.roles.join(' · ')}</p>
-              <p className="h1" aria-hidden="true">Nidhi <em>Dubey</em></p>
-              <div className="stat-row">
-                <a className="stat soft" href={site.social.instagram} target="_blank" rel="noopener" style={{ textDecoration: 'none' }}>
-                  <small>Instagram</small>
-                  <b>{stats.instagramFollowers ?? '@nidhulogy'}</b>
-                </a>
-                <a className="stat soft" href={site.social.youtube} target="_blank" rel="noopener" style={{ textDecoration: 'none' }}>
-                  <small>YouTube</small>
-                  <b>{stats.youtubeSubscribers ?? '@nidhulogy'}</b>
-                </a>
-              </div>
-            </div>
+      {/* ---------- Hero ---------- */}
+      <section className="wrap hero" aria-labelledby="hero-title">
+        <div className="hero-copy">
+          <p className="ey fade-up" style={{ ['--i' as string]: 0 }}>{site.roles.join(' · ')}</p>
+          <div id="hero-title" className="title-wrap">
+            <RiseTitle text="Nidhi" accent="Dubey" />
+            <Sparkle size={26} className="tw" style={{ top: '-6%', right: '8%' }} />
+            <Sparkle size={14} className="tw" style={{ top: '38%', right: '-2%', ['--tw' as string]: '1.1s' }} />
           </div>
-          <div className="hero-copy">
-            <p className="ey hero-desk-title">{site.roles.join(' · ')}</p>
-            <h1 id="hero-title" className="h1 hero-title">Nidhi <em>Dubey</em><span className="sr-only">, model, creator and biology teacher</span></h1>
-            <p className="lead">{site.tagline}</p>
-            <div className="hero-cta">
-              <a href="#contact" className="btn btn-primary">Book a collab</a>
-              {wa ? (
-                <a href={wa} className="icon-btn glass" aria-label="Chat on WhatsApp"><Chat size={22} /></a>
-              ) : (
-                <a href="#work" className="btn btn-glass glass">View portfolio</a>
-              )}
+          <p className="lead fade-up" style={{ ['--i' as string]: 3 }}>{site.tagline}</p>
+          <div className="hero-cta fade-up" style={{ ['--i' as string]: 4 }}>
+            <a href="/contact/" className="btn btn-primary">Book a collab <Arrow size={18} /></a>
+            {wa ? (
+              <a href={wa} className="btn btn-glass glass"><Chat size={18} /> WhatsApp</a>
+            ) : (
+              <a href="/portfolio/" className="btn btn-glass glass">See her work</a>
+            )}
+          </div>
+          <a href="/notes/" className="fan-chip fade-up" style={{ ['--i' as string]: 5 }}>
+            <span className="fc-heart"><HeartFill size={16} /></span>
+            <span><b>Fan?</b> Send Nidhi an anonymous note, photo or video</span>
+            <Arrow size={16} />
+          </a>
+          <div className="hero-handles fade-up" style={{ ['--i' as string]: 6 }}>
+            <a href={site.social.instagram} target="_blank" rel="noopener">
+              <small>Instagram</small><b>{stats.instagramFollowers ?? '@nidhulogy'}</b>
+            </a>
+            <a href={site.social.youtube} target="_blank" rel="noopener">
+              <small>YouTube</small><b>{stats.youtubeSubscribers ?? '@nidhulogy'}</b>
+            </a>
+          </div>
+        </div>
+        <div className="hero-stage">
+          <div className="hero-media main">
+            <Photo photo={hero} priority sizes="(min-width: 960px) 40vw, 92vw" />
+            <div className="badge sticker"><i />{site.openForCollabs}</div>
+          </div>
+          <div className="hero-float" aria-hidden="true">
+            <Polaroid photo={heroAlt} caption={<>pink days <Heart size={14} /></>} tilt={-6} tape="lilac" sizes="220px" className="in" />
+          </div>
+          <p className="hero-hello hand" aria-hidden="true">hi, it&apos;s me!<Doodle /></p>
+          <div className="hero-note glass" aria-hidden="true">
+            <span className="ey">Now booking</span>
+            <span>Shoots · Reels · YouTube</span>
+          </div>
+        </div>
+      </section>
+
+      <Marquee />
+
+      <div className="wrap stack">
+        {/* ---------- Intro ---------- */}
+        <section className="intro" aria-labelledby="intro-title">
+          <div className="intro-text reveal">
+            <p className="ey">{site.home.intro.kicker}</p>
+            <h2 id="intro-title" className="h2">{site.home.intro.title}</h2>
+            {site.home.intro.body.map((p) => <p key={p.slice(0, 20)} className="body-lg">{p}</p>)}
+            <a className="link-arrow" href="/about/">Read her story <Arrow size={16} /></a>
+          </div>
+          <div className="intro-photos" aria-hidden="true">
+            <Polaroid photo={byId('floral-dress-sky-balcony')} caption="chasing clouds" tilt={-4} tape="pink" sizes="(min-width: 960px) 22vw, 45vw" className="ip1" />
+            <Polaroid photo={byId('red-anarkali-balcony')} caption={<>festive feels <Heart size={13} /></>} tilt={5} tape="peach" sizes="(min-width: 960px) 22vw, 45vw" className="ip2" delay="140ms" />
+          </div>
+        </section>
+
+        {/* ---------- Fan notes: highlighted feature ---------- */}
+        <section className="notes-teaser glass tint-1 reveal" aria-labelledby="fan-title">
+          <Sparkle size={16} className="tw" style={{ top: 22, right: 28 }} />
+          <Sparkle size={10} className="tw" style={{ bottom: 30, left: '46%', ['--tw' as string]: '1.4s' }} />
+          <div className="nt-copy">
+            <span className="badge sticker nt-new"><i />New · for her fans</span>
+            <h2 className="h2" id="fan-title">Say hi to Nidhi, <em>anonymously.</em></h2>
+            <p className="muted">A compliment, a question, a biology doubt or an idea for her next video. Add a photo or a short video if you like. No sign-up, no email: your note goes straight to her.</p>
+            <div className="nt-actions">
+              <a className="btn btn-primary" href="/notes/">Write a note <HeartFill size={16} /></a>
+              <span className="nt-media"><Camera size={16} /> photos &amp; videos welcome</span>
             </div>
+            <a className="nt-treat hand" href="/treat/">…or buy her a chai ☕</a>
+          </div>
+          <a className="mini-letter" href="/notes/" aria-hidden="true" tabIndex={-1}>
+            <span className="tape tape-pink" />
+            <span className="ml-dear hand">Dear Nidhi,</span>
+            <span className="ml-line hand"><span className="ml-type">your kedarnath vlog was so pretty…</span></span>
+            <span className="ml-line" /><span className="ml-line" />
+            <span className="ml-from hand">— a secret admirer</span>
+            <span className="ml-heart"><HeartFill size={14} /></span>
+            <span className="ml-heart h2b"><HeartFill size={10} /></span>
+            <span className="ml-heart h3b"><HeartFill size={12} /></span>
+          </a>
+          <div className="stickies" aria-hidden="true">
+            {fanNotes.prompts.map((p, i) => <span key={p.label} className={`sticky s${i % 4}`}>{p.label}</span>)}
+          </div>
+        </section>
+
+        {/* ---------- Pillars ---------- */}
+        <section aria-labelledby="pillars-title">
+          <SectionHead kicker="What she creates" title="One creator," accent="four worlds" id="pillars-title" />
+          <div className="pillars">
+            {site.home.pillars.map((p, i) => (
+              <article key={p.title} className={`pillar glass reveal tint-${i + 1}`} style={{ ['--d' as string]: `${i * 80}ms` }}>
+                <span className="pillar-num">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{p.title}</h3>
+                <p>{p.line}</p>
+              </article>
+            ))}
+            <a className="pillar media reveal" href={site.social.instagram} target="_blank" rel="noopener" style={{ ['--d' as string]: '320ms' }}>
+              <Photo photo={reelCover} variant="story" sizes="(min-width: 960px) 22vw, 92vw" />
+              <span className="cap glass"><Play size={14} /> Watch her latest on Instagram</span>
+            </a>
+          </div>
+        </section>
+
+        {/* ---------- Featured work ---------- */}
+        <section aria-labelledby="featured-title">
+          <SectionHead kicker="Portfolio" title="Selected" accent="work" id="featured-title" note="a few of my favourites"
+            intro="Beauty close-ups, festive looks, street style and the mountains: a few favourites from her portfolio." />
+          <div className="featured">
+            {featured.map((p, i) => (
+              <a key={p.id} href="/portfolio/" className={`f-item f${i + 1} reveal-img`} style={{ ['--d' as string]: `${(i % 4) * 90}ms` }}>
+                <Photo photo={p} sizes="(min-width: 960px) 30vw, 46vw" />
+                <span className="f-cap">{p.alt.split(',')[0]}</span>
+              </a>
+            ))}
+          </div>
+          <div className="center-row reveal">
+            <a className="btn btn-glass glass" href="/portfolio/">View the full portfolio <Arrow size={18} /></a>
           </div>
         </section>
 
         {/* ---------- Brands ---------- */}
-        <section id="brands" className="reveal" aria-labelledby="brands-title">
-          <div className="sec-head">
-            <h2 id="brands-title" className="ey">Trusted by</h2>
-          </div>
-          <ul className="hscroll brand-list" style={{ listStyle: 'none' }}>
-            {site.brands.map((b) => (
-              <li key={b.name} className="brand-pill glass">{b.short}</li>
+        <section aria-labelledby="brands-title">
+          <SectionHead kicker="Trusted by" title="Brands she has" accent="worked with" id="brands-title" />
+          <ul className="brand-grid">
+            {site.brands.map((b, i) => (
+              <li key={b.name} className="brand-card glass reveal" style={{ ['--d' as string]: `${i * 60}ms` }}>
+                <b>{b.name}</b>
+                {b.line && <span>{b.line}</span>}
+              </li>
             ))}
           </ul>
         </section>
 
-        {/* ---------- At a glance ---------- */}
-        <section className="reveal" aria-labelledby="glance-title">
-          <div className="sec-head">
-            <p className="ey">At a glance</p>
-            <h2 id="glance-title" className="h2">One creator, <em>four worlds</em></h2>
-          </div>
-          <div className="bento">
-            <a className="tile tall media" href={site.social.instagram} target="_blank" rel="noopener">
-              <Photo photo={reelCover} variant="story" sizes="(min-width: 960px) 25vw, 50vw" />
-              <span className="cap glass"><Play size={14} />Latest on Instagram</span>
-            </a>
-            {stats.engagementRate ? (
-              <div className="tile glass"><span className="k">Engagement</span><span className="v">{stats.engagementRate}</span></div>
-            ) : (
-              <div className="tile glass"><span className="k">Pillars</span><span className="v" style={{ fontSize: 22 }}>Beauty · Travel · Teaching · Food</span></div>
-            )}
-            {stats.topCities.length ? (
-              <div className="tile glass"><span className="k">Top cities</span><span style={{ fontSize: 15, lineHeight: 1.4 }}>{stats.topCities.join(' · ')}</span></div>
-            ) : (
-              <a className="tile glass" href={site.social.youtube} target="_blank" rel="noopener" style={{ textDecoration: 'none' }}><span className="k">YouTube</span><span className="v" style={{ fontSize: 22 }}>Vlogs, Shorts and live sessions</span></a>
-            )}
-            <div className="tile wide span3 glass"><span className="k">Teacher by day</span><span className="quote">Explains the science behind a product, so your audience trusts it.</span></div>
-            <div className="tile wide span1 glass"><span className="k">Recent treks</span><span style={{ fontSize: 17, fontWeight: 600 }}>{site.treks.join(' · ')}</span></div>
-          </div>
-        </section>
-
-        {/* ---------- Portfolio ---------- */}
-        <section id="work" className="reveal" aria-labelledby="work-title">
-          <div className="sec-head">
-            <p className="ey">Portfolio</p>
-            <h2 id="work-title" className="h2">Selected <em>work</em></h2>
-          </div>
-          <Gallery />
-        </section>
-
-        {/* ---------- Reels and videos ---------- */}
-        <section className="reveal" aria-labelledby="reels-title">
-          <div className="sec-head">
-            <p className="ey">Reels and videos</p>
-            <h2 id="reels-title" className="h2">Stories in <em>motion</em></h2>
-          </div>
-          <div className="hscroll reels">
-            {reelCards.map((r) => (
-              <a key={r.title} className="reel" href={r.href} target="_blank" rel="noopener">
-                <span className="frame">
-                  <Photo photo={r.photo} variant="story" sizes="240px" />
-                  <span className="play glass"><Play /></span>
-                </span>
-                <span>{r.title}</span>
+        {/* ---------- Services preview ---------- */}
+        <section aria-labelledby="svc-title">
+          <SectionHead kicker="Services" title="How we can" accent="work together" id="svc-title" />
+          <div className="svc-list">
+            {site.services.map((s, i) => (
+              <a key={s.id} href={`/collaborate/#${s.id}`} className="svc-row reveal" style={{ ['--d' as string]: `${i * 50}ms` }}>
+                <span className="svc-n">{String(i + 1).padStart(2, '0')}</span>
+                <span className="svc-t">{s.title}</span>
+                <span className="svc-l">{s.line}</span>
+                <Arrow size={20} />
               </a>
             ))}
           </div>
-          {site.youtube.length > 0 ? (
-            <div className="yt-list">
-              {site.youtube.map((v) => <YouTube key={v.id} id={v.id} title={v.title} />)}
-            </div>
-          ) : (
-            <a className="btn btn-glass glass more" href={site.social.youtube} target="_blank" rel="noopener">Watch on YouTube</a>
-          )}
         </section>
 
-        {/* ---------- About ---------- */}
-        <section id="about" className="about glass reveal" aria-labelledby="about-title">
-          <div className="about-photo"><Photo photo={aboutPhoto} sizes="40vw" /></div>
-          <div style={{ display: 'grid', gap: 16 }}>
-            <div className="about-head">
-              <Photo photo={aboutFace} variant="square" sizes="76px" />
-              <div>
-                <p className="ey">About</p>
-                <h2 id="about-title" className="h2" style={{ fontSize: 30 }}>{site.about.greeting}</h2>
-              </div>
-            </div>
-            {about.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-              {site.about.chips.map((c) => <span key={c} className="tag soft">{c}</span>)}
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- Services ---------- */}
-        <section id="services" className="reveal" aria-labelledby="services-title">
-          <div className="sec-head">
-            <p className="ey">Services</p>
-            <h2 id="services-title" className="h2">How we can <em>work together</em></h2>
-          </div>
-          <Services />
-        </section>
-
-        {/* ---------- Comp card (shows once measurements are filled in) ---------- */}
-        {measurements.length > 0 && (
-          <section className="comp glass reveal" aria-labelledby="comp-title">
-            <h2 id="comp-title" className="ey">Comp card</h2>
-            <dl>
-              {measurements.map(([k, v]) => (
-                <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-              ))}
-            </dl>
-            {(site.compCardPdf || site.mediaKitPdf) && (
-              <div className="actions">
-                {site.compCardPdf && <a className="btn soft" href={site.compCardPdf} download><Download size={18} />Comp card PDF</a>}
-                {site.mediaKitPdf && <a className="btn soft" href={site.mediaKitPdf} download><Download size={18} />Media kit PDF</a>}
-              </div>
-            )}
-          </section>
-        )}
-
-        {/* ---------- Enquiry ---------- */}
-        <section id="contact" className="enquiry glass reveal" aria-labelledby="contact-title">
-          <div style={{ display: 'grid', gap: 14, alignContent: 'start' }}>
-            <p className="ey">Let&apos;s create</p>
-            <h2 id="contact-title" className="h2">Tell me about <em>your brand</em></h2>
-            <p className="muted" style={{ margin: 0 }}>Modeling, ad shoots, Instagram and YouTube collabs, and paid ads. {site.replyPromise}</p>
-            {(wa || mail) && (
-              <div className="contact-alt">
-                {wa && <a className="btn soft" href={wa}><Chat size={18} />WhatsApp</a>}
-                {mail && <a className="btn soft" href={mail}><Mail size={18} />Email</a>}
-              </div>
-            )}
-          </div>
-          <EnquiryForm />
-        </section>
-      </main>
-
-      <footer className="site">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="for-dark" src="/brand/logo-horizontal-white.svg" alt="nidhulogy" width={190} height={40} loading="lazy" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="for-light" src="/brand/logo-horizontal-plum.svg" alt="nidhulogy" width={190} height={40} loading="lazy" />
-        <nav aria-label="Social">
-          <a href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>
-          <a href={site.social.youtube} target="_blank" rel="noopener">YouTube</a>
-          {mail && <a href={mail}>Email</a>}
-          <a href="/privacy/">Privacy</a>
-        </nav>
-        <p style={{ margin: 0 }}>© {new Date().getFullYear()} Nidhi Dubey · nidhulogy</p>
-      </footer>
-
-      <nav className="bottombar glass" aria-label="Quick links">
-        <a href="#top"><HomeIcon size={18} />Home</a>
-        <a href="#work"><Grid size={18} />Work</a>
-        <a href="#services"><Spark size={18} />Services</a>
-        <a href="#contact" className="book"><Mail size={18} />Book</a>
-      </nav>
+        <CtaBand />
+      </div>
     </>
   );
 }

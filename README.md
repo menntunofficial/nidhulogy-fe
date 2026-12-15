@@ -8,7 +8,7 @@ Portfolio and booking site for **Nidhi Dubey (@nidhulogy)**: model, creator and 
 
 ## Edit the content
 
-Almost everything lives in **`src/data/site.ts`**: stats, measurements, contact details, brands, services, reels, YouTube videos and PDFs.
+Almost everything lives in **`src/data/site.ts`**: every page's text, portfolio series, stats, measurements, contact details, brands, services, process, FAQs, reels, YouTube videos and PDFs.
 A value left as `null` (or an empty list) hides that part of the site, so nothing unfinished shows.
 
 Photos live in `public/images/` and are listed in `src/data/images.json` (alt text, category, tier, crops).
@@ -31,14 +31,26 @@ npm run build    # static site in ./out
    - `TELEGRAM_BOT_TOKEN`: from @BotFather
    - `TELEGRAM_CHAT_ID`: send your bot a message, open
      `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy the number after `"chat":{"id":`.
-     For a group, add the bot to the group and use the group's id (starts with `-100`).
+     For a group, add the bot to the group and use the group id (it starts with a minus sign).
+     If Telegram later upgrades the group to a supergroup, alerts follow the new id automatically
+     and the function log shows the new id to save here.
+   - `TELEGRAM_FANS_CHAT_ID`: the group that receives anonymous fan notes from `/notes/`
+     ("Nidhulogy Fans Msg", `-5413321156`). Same bot, different group. A photo or video sent with
+     a note arrives as a blurred (spoiler) reply under the note; tap to reveal it.
 
    Then trigger a new deploy so the function picks them up.
-3. **Forms:** Netlify → Forms → enable form detection if it's off. The form is registered from `public/__forms.html`.
+3. **Forms:** Netlify → Forms → enable form detection if it's off. Both forms (`enquiry` and `fan-note`) are registered from `public/__forms.html`.
 4. **Domain:** Domain management → Add domain → `nidhulogy.in`. Copy the DNS records Netlify shows into GoDaddy
    (or point GoDaddy's nameservers to Netlify). HTTPS is issued automatically.
 5. **Test:** send an enquiry from the live site. It should arrive in Telegram within a few seconds,
    and is also saved under Netlify → Forms.
+
+## Send a treat (/treat/)
+
+Fans pick a treat (₹51 chai up to ₹1,100 "next trip", or any amount) and pay over UPI to `nidhidubey15@ptyes`.
+The QR codes are generated on the page from `treats` in `src/data/site.ts` (change the UPI ID, amounts or wording there).
+Phones get a "Pay in UPI app" button and "Save QR" (to scan from the gallery). Set `treats.wishlistUrl` to show a wishlist for physical gifts.
+A fan note can say "I'm also sending a treat"; Telegram shows it, but payments themselves only appear in her UPI app.
 
 ## How enquiries work
 
@@ -53,8 +65,8 @@ If Telegram is down or the variables are missing, the enquiry is still saved in 
 ## Structure
 
 ```
-src/app/            pages: home, privacy, 404, sitemap, robots, manifest
-src/components/     header, gallery + lightbox, services, enquiry form, YouTube embed
+src/app/            pages: home, portfolio, about, collaborate, contact, privacy, 404, sitemap, robots, manifest
+src/components/     header, footer, bottom bar, masonry gallery + viewer, enquiry form, shared blocks, YouTube embed
 src/data/site.ts    all editable content
 src/data/images.json photo catalogue
 netlify/functions/  Telegram alert
