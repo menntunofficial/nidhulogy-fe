@@ -50,7 +50,7 @@ export default function Gallery() {
       <div className="grid">
         {visible.map((p) => (
           <button key={p.id} type="button" className="card" onClick={() => setIndex(list.indexOf(p))} aria-label={`Open photo: ${p.alt}`}>
-            <Photo photo={p} sizes="(min-width: 960px) 25vw, (min-width: 640px) 33vw, 50vw" />
+            <Photo photo={p} sizes="(min-width: 960px) 280px, (min-width: 640px) 30vw, 44vw" />
             <span className="lbl glass">{CATEGORY_LABELS[p.category]}</span>
           </button>
         ))}
