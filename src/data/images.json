@@ -1,0 +1,1626 @@
+[
+ {
+  "id": "denim-dress-mountain-smile",
+  "tier": "A",
+  "category": "travel",
+  "alt": "Nidhi smiling in a light denim shirt dress on a hillside balcony, clouds and mountains behind",
+  "tags": [
+   "beauty",
+   "closeup",
+   "hero"
+  ],
+  "picks": [
+   "hero-mobile",
+   "featured"
+  ],
+  "focal": [
+   0.527,
+   0.219
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACwBQCdASoSABgAPu1mq0+ppaOiMBgIATAdiWUAuytSbH+AfTJXaFqLsiQWKKeIYmUv9pyThQAA/pWzL48RO3wp9hEoG0rjVaaJsLlekSkbm9Tk6DCZeMss5sg0QcUIN2GJGoZSMD/5DYXT7TULQorHHuW/Or6jHQ+PWpFBSNTDquuanTPa3H/TftNpdZnHJnFpNJYoSJzf1zXZMKUQHSUgAAA=",
+  "files": {
+   "full": {
+    "src": "/images/travel/denim-dress-mountain-smile.webp",
+    "width": 1800,
+    "height": 2400
+   },
+   "thumb": {
+    "src": "/images/travel/denim-dress-mountain-smile--thumb.webp",
+    "width": 480,
+    "height": 640
+   },
+   "portrait": {
+    "src": "/images/travel/denim-dress-mountain-smile--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/travel/denim-dress-mountain-smile--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/travel/denim-dress-mountain-smile--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/travel/denim-dress-mountain-smile--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "pink-maxi-arch",
+  "tier": "A",
+  "category": "western",
+  "alt": "Nidhi in a pink maxi dress posing in a white arched doorway",
+  "tags": [
+   "fashion",
+   "full-length"
+  ],
+  "picks": [
+   "hero-desktop",
+   "featured"
+  ],
+  "focal": [
+   0.406,
+   0.304
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwAwCdASoNABgAPu1iqU2ppaQiMAgBMB2JQBYdgg0u8o6/iLQ73Z7AAPwha7Mczn2zsJP6lAKFXXdoJT/Gd0d4/tAV9XhnLOAfDC4XBXrcpVFL2VKbCcMsbyuZnW+8DZPMsAvOzIpsXjQ3RqGJGxw1eBEIAAAA",
+  "files": {
+   "full": {
+    "src": "/images/western/pink-maxi-arch.webp",
+    "width": 1242,
+    "height": 2208
+   },
+   "thumb": {
+    "src": "/images/western/pink-maxi-arch--thumb.webp",
+    "width": 480,
+    "height": 853
+   },
+   "portrait": {
+    "src": "/images/western/pink-maxi-arch--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/western/pink-maxi-arch--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/western/pink-maxi-arch--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/western/pink-maxi-arch--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "autumn-leaf-night-portrait",
+  "tier": "A",
+  "category": "beauty",
+  "alt": "Nidhi holding an autumn leaf at night, wearing a purple puffer jacket",
+  "tags": [
+   "beauty",
+   "closeup",
+   "night"
+  ],
+  "picks": [
+   "featured"
+  ],
+  "focal": [
+   0.522,
+   0.343
+  ],
+  "orientation": "landscape",
+  "placeholder": "data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAADwBACdASoYABIAPu1ur1KppiQiqAgBMB2JQBdjNAAGEgPWpR9LJQjW3gJBizcfAAAA/u9Fts02sgprzCWLyYgCh5JDmuT+JhuU9aN0L8z3dOTBnHybUDwWCulGNBe1wWQTpXc2VIZ0egVoBduG0JR7S5TlGWN6A7/wZPXqU0fjSCy4RpWgoJEtCjSLoRnT6Eyk7zTc+S6qK4uCFiG6/gm8BfTf4E1MvbPv91d5ilaB7lC+KLgjIYzrAAA=",
+  "files": {
+   "full": {
+    "src": "/images/beauty/autumn-leaf-night-portrait.webp",
+    "width": 2400,
+    "height": 1800
+   },
+   "thumb": {
+    "src": "/images/beauty/autumn-leaf-night-portrait--thumb.webp",
+    "width": 480,
+    "height": 360
+   },
+   "portrait": {
+    "src": "/images/beauty/autumn-leaf-night-portrait--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/beauty/autumn-leaf-night-portrait--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "wide": {
+    "src": "/images/beauty/autumn-leaf-night-portrait--wide.webp",
+    "width": 1920,
+    "height": 1080
+   },
+   "portraitSmall": {
+    "src": "/images/beauty/autumn-leaf-night-portrait--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "night-city-lights-portrait",
+  "tier": "A",
+  "category": "beauty",
+  "alt": "Close portrait of Nidhi at night with city lights on the hills behind",
+  "tags": [
+   "beauty",
+   "closeup",
+   "night"
+  ],
+  "picks": [
+   "about-avatar",
+   "featured"
+  ],
+  "focal": [
+   0.608,
+   0.409
+  ],
+  "orientation": "landscape",
+  "placeholder": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAQBQCdASoYABIAPu1krFAppSQisBgIATAdiUAYaqdwMDTdn8eypGmrMVNZNS8/K+oIAP7w1sfBNm0BhaF6mW8llNWbU0Cz/0TTxHQuMoQhzMAoyylETEwx/ufMfa4NJj8SgfdoDCG3k3mpyfeTEwVT+8F1yBx3EvTZ3M9imX97Wj7WJXuqflgy8KSW7wZB5i3t+0H6Hmz0J3kydS3Xe1E983Nh/Jk/eBz4MDwM6wAAAA==",
+  "files": {
+   "full": {
+    "src": "/images/beauty/night-city-lights-portrait.webp",
+    "width": 2400,
+    "height": 1800
+   },
+   "thumb": {
+    "src": "/images/beauty/night-city-lights-portrait--thumb.webp",
+    "width": 480,
+    "height": 360
+   },
+   "portrait": {
+    "src": "/images/beauty/night-city-lights-portrait--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/beauty/night-city-lights-portrait--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "wide": {
+    "src": "/images/beauty/night-city-lights-portrait--wide.webp",
+    "width": 1920,
+    "height": 1080
+   },
+   "portraitSmall": {
+    "src": "/images/beauty/night-city-lights-portrait--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "bw-flowers-cafe",
+  "tier": "A",
+  "category": "editorial",
+  "alt": "Black-and-white photo of Nidhi holding small flowers at a cafe table",
+  "tags": [
+   "moody",
+   "lifestyle"
+  ],
+  "picks": [
+   "featured"
+  ],
+  "focal": [
+   0.379,
+   0.122
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAACwBACdASoSABgAPu1ur1IppiQiqAgBMB2JaQAD5OCQL2DBepc1Om/3dD79YSgAAP7TmrR26NlBZg3KKD8BoHz8awKDXMJffTz7aOV0XXESioWQrFH4rNX3EnXTaIgEhb7CZ5T+FDD6HadT83HDYQUtreJ9HGbjNdcbfBe+AMo0zsJRrDGOBktzNSoby4JjFYWgRTze+bsCyo52pUYdrdehO3N6xFTWtM5L4MAAAAA=",
+  "files": {
+   "full": {
+    "src": "/images/editorial/bw-flowers-cafe.webp",
+    "width": 1800,
+    "height": 2400
+   },
+   "thumb": {
+    "src": "/images/editorial/bw-flowers-cafe--thumb.webp",
+    "width": 480,
+    "height": 640
+   },
+   "portrait": {
+    "src": "/images/editorial/bw-flowers-cafe--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/editorial/bw-flowers-cafe--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/editorial/bw-flowers-cafe--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/editorial/bw-flowers-cafe--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "orange-set-armchair-cafe",
+  "tier": "A",
+  "category": "editorial",
+  "alt": "Nidhi in an orange co-ord set seated on a cane armchair in a cafe",
+  "tags": [
+   "fashion",
+   "lifestyle"
+  ],
+  "picks": [
+   "featured"
+  ],
+  "focal": [
+   0.4,
+   0.479
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAQBQCdASoSABgAPu1qr1CppiQiqAqpMB2JQAXf+AVQ1siBMWAXvmy1IdZq0DnUi7DAAP7kCv3QgPjOxiz3OPX5qm7fDY6GXFoTnV94KMkS95lbO3XQ24d3kD4ru5mIZCGJoyUuRlBp28e4ENtNEo06CQSUGy4Q6kmuq63NtiUi8KN2SrGMhYwyfJLvU4vnywO8e030TQNgAzWEX25NThSF/k+caXyokokIpSaVa/F+arV0kLIAAA==",
+  "files": {
+   "full": {
+    "src": "/images/editorial/orange-set-armchair-cafe.webp",
+    "width": 1800,
+    "height": 2400
+   },
+   "thumb": {
+    "src": "/images/editorial/orange-set-armchair-cafe--thumb.webp",
+    "width": 480,
+    "height": 640
+   },
+   "portrait": {
+    "src": "/images/editorial/orange-set-armchair-cafe--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/editorial/orange-set-armchair-cafe--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/editorial/orange-set-armchair-cafe--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/editorial/orange-set-armchair-cafe--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "ghat-boat-ethnic-portrait",
+  "tier": "A",
+  "category": "ethnic",
+  "alt": "Nidhi in a navy printed kurta and life jacket on a river boat, smiling",
+  "tags": [
+   "beauty",
+   "closeup",
+   "travel"
+  ],
+  "picks": [
+   "featured"
+  ],
+  "focal": [
+   0.569,
+   0.344
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAACwAwCdASoOABgAPu1iqU2ppaOiMAgBMB2JYgCdMoADg7FFHOdj8AD7diX3NfXe9aMf+chpLwgqX1asCwNUZh+Q3V3NAl/3/xBLUEqxRNfAlqx9Sv2lVMCZ/w8l8rvHkZLPjxe1SKgyNPvGrEuFBFmnj1JTXSA6mZTjz7rOiBcO0gJsz+lC7IQ46k6lRJb+FHpd3k+HfBEF/seTViMQVhrMAAA=",
+  "files": {
+   "full": {
+    "src": "/images/ethnic/ghat-boat-ethnic-portrait.webp",
+    "width": 1179,
+    "height": 2026
+   },
+   "thumb": {
+    "src": "/images/ethnic/ghat-boat-ethnic-portrait--thumb.webp",
+    "width": 480,
+    "height": 825
+   },
+   "portrait": {
+    "src": "/images/ethnic/ghat-boat-ethnic-portrait--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/ethnic/ghat-boat-ethnic-portrait--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/ethnic/ghat-boat-ethnic-portrait--story.webp",
+    "width": 1080,
+    "height": 1919
+   },
+   "portraitSmall": {
+    "src": "/images/ethnic/ghat-boat-ethnic-portrait--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "red-anarkali-car-sunglasses",
+  "tier": "A",
+  "category": "ethnic",
+  "alt": "Nidhi in a red printed anarkali and sunglasses leaning on a car, pine forest behind",
+  "tags": [
+   "fashion",
+   "festive"
+  ],
+  "picks": [
+   "featured"
+  ],
+  "focal": [
+   0.479,
+   0.29
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAADQBQCdASoSABgAPu1orlCppaQiqAqpMB2JZgCxHoM8IBsLj5eab/HW2qReA2lxPxls3AWoZvgAAP50rLPTAwWFtPxms4tQFa9+8CG8LSK1ZQpHjutidL3rhbYUphlXmvw1YUPIkmea3S9p8QW1vvck+A8bMXCzNPIhHLaRqVoZptwUv3j0OKjmI1QMxAOeeBZ8A8jCfDJBrUMZowTDtaV9dTQgNC9ZvotwWUf5sQ4C9nfYfEw9UfYXn1OEgdye/SeKa2ePHGGRTujXtFOYWIOwT8aaO8QA",
+  "files": {
+   "full": {
+    "src": "/images/ethnic/red-anarkali-car-sunglasses.webp",
+    "width": 1800,
+    "height": 2400
+   },
+   "thumb": {
+    "src": "/images/ethnic/red-anarkali-car-sunglasses--thumb.webp",
+    "width": 480,
+    "height": 640
+   },
+   "portrait": {
+    "src": "/images/ethnic/red-anarkali-car-sunglasses--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/ethnic/red-anarkali-car-sunglasses--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/ethnic/red-anarkali-car-sunglasses--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/ethnic/red-anarkali-car-sunglasses--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "chai-cafe-pink",
+  "tier": "A",
+  "category": "lifestyle",
+  "alt": "Nidhi in pink resting her chin on her hand behind a cup of chai",
+  "tags": [
+   "cafe",
+   "closeup"
+  ],
+  "picks": [
+   "featured"
+  ],
+  "focal": [
+   0.338,
+   0.324
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAAAQBQCdASoSABgAPu1ur1IppiQiqAgBMB2JQBWEJsQW4QeOnE1k0eJmhfnnUliwjYvEAP3e7YGSWhl1S7suLHKbUX1SyrnlJWXC7GbARMCK0qTZ13M88kLCjZMa3Ms/MBaq88OKMHjQraq3MnfuVbUDdQqYBuO+m8Vtz3DmKKjcotyXJ9rsCqd0rXnr7w/WwGajNuWbxriErCVirD+mAi3hn3/XyNcxNbHJU9Ywl7W2gLjwNIkPjwAA",
+  "files": {
+   "full": {
+    "src": "/images/lifestyle/chai-cafe-pink.webp",
+    "width": 1800,
+    "height": 2400
+   },
+   "thumb": {
+    "src": "/images/lifestyle/chai-cafe-pink--thumb.webp",
+    "width": 480,
+    "height": 640
+   },
+   "portrait": {
+    "src": "/images/lifestyle/chai-cafe-pink--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/lifestyle/chai-cafe-pink--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/lifestyle/chai-cafe-pink--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/lifestyle/chai-cafe-pink--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "kedarnath-beanie-smile",
+  "tier": "A",
+  "category": "travel",
+  "alt": "Nidhi laughing in a cream beanie and pink sweatshirt with a mountain slope behind",
+  "tags": [
+   "beauty",
+   "closeup",
+   "trek"
+  ],
+  "picks": [
+   "reel-cover",
+   "featured"
+  ],
+  "focal": [
+   0.426,
+   0.474
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoIABgAPu1yrU+pp6QiMAgBMB2JZAC7AB6VOe//ZSx+6w2rQAD+FrL4uVLHpKlwzJ116r1tsHeLX9J9sv6Ke115qKPWEnn/46GCncu1QU75Xf5kQnDg6EI5+HON6Q/RZefdcqJLWj+dqLYb4AAAAA==",
+  "files": {
+   "full": {
+    "src": "/images/travel/kedarnath-beanie-smile.webp",
+    "width": 753,
+    "height": 2400
+   },
+   "thumb": {
+    "src": "/images/travel/kedarnath-beanie-smile--thumb.webp",
+    "width": 480,
+    "height": 1530
+   },
+   "portrait": {
+    "src": "/images/travel/kedarnath-beanie-smile--portrait.webp",
+    "width": 753,
+    "height": 941
+   },
+   "story": {
+    "src": "/images/travel/kedarnath-beanie-smile--story.webp",
+    "width": 753,
+    "height": 1339
+   },
+   "portraitSmall": {
+    "src": "/images/travel/kedarnath-beanie-smile--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "snow-peaks-rock",
+  "tier": "A",
+  "category": "travel",
+  "alt": "Nidhi sitting on a boulder in front of snow-covered peaks",
+  "tags": [
+   "trek",
+   "landscape"
+  ],
+  "picks": [
+   "featured",
+   "wide-banner"
+  ],
+  "focal": [
+   0.57,
+   0.38
+  ],
+  "orientation": "landscape",
+  "placeholder": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAACwBACdASoYABgAPu1sq1EppaOiqAqpMB2JYwDM0A2IzfVGHAvGOEc33sCmBpMAAP5UTq/1wopncVUQwK4CqOER+Q1bptnZoU3FtB0RQG9DDhYsO4T5sy92aLJMPwo7iEvW4ZHmqJkTLq290JGKKij97xhM8i1havaJ6UrWlslRMZdZlL2xnPhifOAKcry3N6UDt7nw2TDiI1/HZ8w2uZTz2UyTbemI80pOmr51AA+LKVQ8YAA=",
+  "files": {
+   "full": {
+    "src": "/images/travel/snow-peaks-rock.webp",
+    "width": 1179,
+    "height": 1165
+   },
+   "thumb": {
+    "src": "/images/travel/snow-peaks-rock--thumb.webp",
+    "width": 480,
+    "height": 474
+   },
+   "portrait": {
+    "src": "/images/travel/snow-peaks-rock--portrait.webp",
+    "width": 932,
+    "height": 1165
+   },
+   "square": {
+    "src": "/images/travel/snow-peaks-rock--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "portraitSmall": {
+    "src": "/images/travel/snow-peaks-rock--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "brick-wall-golden-hour",
+  "tier": "A",
+  "category": "western",
+  "alt": "Nidhi in a white crop top and jeans leaning on a red brick wall at golden hour",
+  "tags": [
+   "fashion",
+   "street"
+  ],
+  "picks": [
+   "featured"
+  ],
+  "focal": [
+   0.649,
+   0.381
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBACdASoOABgAPu1iqU2ppaOiMAgBMB2JbACdLwABO372pwDxVMIdiAD+J4muwdrEPIIVnq3N3pE7BEOngxmq677iklPvnzmXrkMB8aDCoHWUZq0+mPRqWA3EcaR+WNqfLK7rwt0jPnkkklD/+9OCuZGb6+5hr3X0i/8dfwqg2gVSdhisgAAA",
+  "files": {
+   "full": {
+    "src": "/images/western/brick-wall-golden-hour.webp",
+    "width": 1179,
+    "height": 2009
+   },
+   "thumb": {
+    "src": "/images/western/brick-wall-golden-hour--thumb.webp",
+    "width": 480,
+    "height": 818
+   },
+   "portrait": {
+    "src": "/images/western/brick-wall-golden-hour--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/western/brick-wall-golden-hour--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/western/brick-wall-golden-hour--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/western/brick-wall-golden-hour--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "floral-dress-sky-balcony",
+  "tier": "A",
+  "category": "western",
+  "alt": "Nidhi in a blue floral dress leaning back on a balcony, face to the sky",
+  "tags": [
+   "fashion",
+   "travel"
+  ],
+  "picks": [
+   "featured"
+  ],
+  "focal": [
+   0.24,
+   0.32
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABQBACdASoOABgAPu1iqU2ppaOiMAgBMB2JYgCsAYyAl2s1sx6JC+rhv3YAAPqTyyOCy5BD5A1pf1m8yIWfTBvqFqyz2SH0cJb6qQdDKMTsKz+L72Ljz1NKIn1+YWPpZHdOqGfmM7m8/JVUY9Hln0jPct76bk/XjY5w+fp9tQZuMxDdk/yaWcEyproJQwGEeNfc3yYe6OwIdDQAAAA=",
+  "files": {
+   "full": {
+    "src": "/images/western/floral-dress-sky-balcony.webp",
+    "width": 1179,
+    "height": 2044
+   },
+   "thumb": {
+    "src": "/images/western/floral-dress-sky-balcony--thumb.webp",
+    "width": 480,
+    "height": 832
+   },
+   "portrait": {
+    "src": "/images/western/floral-dress-sky-balcony--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/western/floral-dress-sky-balcony--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/western/floral-dress-sky-balcony--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/western/floral-dress-sky-balcony--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "orange-fringe-dress-night",
+  "tier": "A",
+  "category": "western",
+  "alt": "Nidhi in an orange fringe dress under warm lanterns at night",
+  "tags": [
+   "fashion",
+   "night"
+  ],
+  "picks": [
+   "featured"
+  ],
+  "focal": [
+   0.432,
+   0.51
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBQCdASoSABgAPu1qr1CppaQiqAqpMB2JYwCxJUAAcpGGqZeSXCzDLUhapKPvAUI9vEPdSAD+2lb8ABv4KTzDjW9p6mmTnhCJxmxIK9q5vB2U1Z01RMW8pdYHBSp3YKMv3uk1VdSCqBSmLioXZp8CSahdX5SrF7h6ayl6+qx2RwqiIQz/WPxIwdbLC8/KCRv8ZAjDWV7BeWeX6BQ1IJ+Du7kllADzAAA=",
+  "files": {
+   "full": {
+    "src": "/images/western/orange-fringe-dress-night.webp",
+    "width": 1800,
+    "height": 2400
+   },
+   "thumb": {
+    "src": "/images/western/orange-fringe-dress-night--thumb.webp",
+    "width": 480,
+    "height": 640
+   },
+   "portrait": {
+    "src": "/images/western/orange-fringe-dress-night--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/western/orange-fringe-dress-night--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/western/orange-fringe-dress-night--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/western/orange-fringe-dress-night--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "pink-maxi-arch-side",
+  "tier": "A",
+  "category": "western",
+  "alt": "Nidhi in a pink maxi dress, side pose against white tiles",
+  "tags": [
+   "fashion",
+   "full-length"
+  ],
+  "picks": [
+   "featured"
+  ],
+  "focal": [
+   0.422,
+   0.269
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADwAwCdASoNABgAPu1mq04ppaQiMAgBMB2JYwDE2CEn1Qmc+ayUjtTAAPx/ZOIK2Cber9hCXQouVlmWMDAbMXHHmdgvagv8XeMaVap4D31xQ1X4cdvZ2XQiuhTG2aRRTnfztj1RphCnpL9peAAAAA==",
+  "files": {
+   "full": {
+    "src": "/images/western/pink-maxi-arch-side.webp",
+    "width": 1242,
+    "height": 2208
+   },
+   "thumb": {
+    "src": "/images/western/pink-maxi-arch-side--thumb.webp",
+    "width": 480,
+    "height": 853
+   },
+   "portrait": {
+    "src": "/images/western/pink-maxi-arch-side--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/western/pink-maxi-arch-side--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/western/pink-maxi-arch-side--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/western/pink-maxi-arch-side--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "orange-lehenga-lattice",
+  "tier": "B",
+  "category": "editorial",
+  "alt": "Nidhi in an orange lehenga posing against a carved stone lattice window",
+  "tags": [
+   "fashion",
+   "festive",
+   "moody"
+  ],
+  "picks": [
+   "featured"
+  ],
+  "focal": [
+   0.55,
+   0.32
+  ],
+  "orientation": "landscape",
+  "placeholder": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADQBACdASoYABUAPu1ur1KppiQiqAgBMB2JZQDE2A9pJITwJc6YSjiOoO1OqdfBAAD9jEJtwVOhwzA/auQo0GXnEp0/1M32QfAw9B58VvPKUTS/xXxQceSZwPwu6nNNXmKPRDkKBLOEaVHA2vtbE3F0X13dG/r2vaW4dXvmolA31KSL+wUWc6aVoTSD6KheFzAAAA==",
+  "files": {
+   "full": {
+    "src": "/images/editorial/orange-lehenga-lattice.webp",
+    "width": 1179,
+    "height": 1028
+   },
+   "thumb": {
+    "src": "/images/editorial/orange-lehenga-lattice--thumb.webp",
+    "width": 480,
+    "height": 419
+   },
+   "square": {
+    "src": "/images/editorial/orange-lehenga-lattice--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "squareSmall": {
+    "src": "/images/editorial/orange-lehenga-lattice--square-540.webp",
+    "width": 540,
+    "height": 540
+   }
+  }
+ },
+ {
+  "id": "standing-in-river",
+  "tier": "B",
+  "category": "travel",
+  "alt": "Nidhi in a long blue dress standing in shallow river water",
+  "tags": [
+   "river"
+  ],
+  "picks": [
+   "featured"
+  ],
+  "focal": [
+   0.407,
+   0.393
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACwBACdASoSABgAPu1mq0+ppSOiMBgIATAdiWUAvdAG0iDI0IKJ78kvt6augnsAAP4fNs79ZJaUmGl+278kr34LWx1lmt443xG1rVB1hbHZuc3bV8VnVC67nvI5nNFRyk6zA4C9khUK63PipPDpQdtTWieDhPlGgjaGQ+/KMzVKAAAA",
+  "files": {
+   "full": {
+    "src": "/images/travel/standing-in-river.webp",
+    "width": 1800,
+    "height": 2400
+   },
+   "thumb": {
+    "src": "/images/travel/standing-in-river--thumb.webp",
+    "width": 480,
+    "height": 640
+   },
+   "portrait": {
+    "src": "/images/travel/standing-in-river--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/travel/standing-in-river--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/travel/standing-in-river--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/travel/standing-in-river--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "red-anarkali-balcony",
+  "tier": "B",
+  "category": "ethnic",
+  "alt": "Nidhi in a red anarkali on a balcony overlooking green hills",
+  "tags": [
+   "fashion",
+   "festive"
+  ],
+  "picks": [],
+  "focal": [
+   0.357,
+   0.394
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAwBQCdASoTABgAPu1sq1EppaOiqAqpMB2JYwC90d0KUsuqChCEv5b9koQJNzOp4DCtYAD+CPx+7TCofWerOiwgxyhYtHQKfI+A5bDJQXkEKfUweNq2JD08Fc1xQOs3nu+wEMH9RdfKjtf0oedfQqGZtWsHqOnaXKm8jQwlX6l21va8uR3iEvBGUyVrFsDdhpC6GffwfJfDyWJbN74Umo0n3lYGbMkfYAA=",
+  "files": {
+   "full": {
+    "src": "/images/ethnic/red-anarkali-balcony.webp",
+    "width": 1179,
+    "height": 1459
+   },
+   "thumb": {
+    "src": "/images/ethnic/red-anarkali-balcony--thumb.webp",
+    "width": 480,
+    "height": 594
+   },
+   "portrait": {
+    "src": "/images/ethnic/red-anarkali-balcony--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/ethnic/red-anarkali-balcony--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "portraitSmall": {
+    "src": "/images/ethnic/red-anarkali-balcony--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "red-anarkali-sunglasses-peek",
+  "tier": "B",
+  "category": "ethnic",
+  "alt": "Nidhi in a red anarkali lowering her sunglasses, posed against a car",
+  "tags": [
+   "fashion",
+   "festive"
+  ],
+  "picks": [],
+  "focal": [
+   0.527,
+   0.296
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAACQBQCdASoUABgAPu1srFEppaQiqAqpMB2JbACdL3WVjaUXUlHAEiuwaNCGMs1WTRwyjwOMAAD+LRgIdgaCln4w6Ad/DMBtcCC+IeZeCyEDgE9N7pF3DphQMEKOsqRb+foNdvYACNCw9mog6iGHh32gb0v//OhFToErKI/CU2G5nfWT8gYNGyq5Gb/FaMK9KogGbY3ezqh5eSxQEEPSDrxv8eeuurSPqfZ5BZfLLHrqrbm5NT3UyANtGBGfTc//Fi55VSnjpDuQg1d5iIMB9MqZ3p01D/KaFGtdUAAA",
+  "files": {
+   "full": {
+    "src": "/images/ethnic/red-anarkali-sunglasses-peek.webp",
+    "width": 1179,
+    "height": 1435
+   },
+   "thumb": {
+    "src": "/images/ethnic/red-anarkali-sunglasses-peek--thumb.webp",
+    "width": 480,
+    "height": 584
+   },
+   "portrait": {
+    "src": "/images/ethnic/red-anarkali-sunglasses-peek--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/ethnic/red-anarkali-sunglasses-peek--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "portraitSmall": {
+    "src": "/images/ethnic/red-anarkali-sunglasses-peek--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "cafe-swing-chair",
+  "tier": "B",
+  "category": "lifestyle",
+  "alt": "Nidhi in a green top on a hanging swing chair at a hillside cafe",
+  "tags": [
+   "cafe"
+  ],
+  "picks": [],
+  "focal": [
+   0.433,
+   0.545
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAAAQBQCdASoSABgAPu1ur1IppiQiqAgBMB2JQBZwAdfD7E+RliU1Wom0uQadha306qVAAPGX4TZhGd9zBCix8SxKhO+7HILkKGcvEoerzjCFWEKQ2cOiX7XnL+7vJ5fRQa6NyVxZTVbIcESPeCfnTVHFR5CPufXXIAucuq62KyrpQ2JaMpIsVP1fOR42y83AecgfaCPHUuRZd2YUc7+8Lf4L5fS+g7IV0RWGrzRV/2T7Nrwqsxdgtm6r2z+AAA==",
+  "files": {
+   "full": {
+    "src": "/images/lifestyle/cafe-swing-chair.webp",
+    "width": 1800,
+    "height": 2400
+   },
+   "thumb": {
+    "src": "/images/lifestyle/cafe-swing-chair--thumb.webp",
+    "width": 480,
+    "height": 640
+   },
+   "portrait": {
+    "src": "/images/lifestyle/cafe-swing-chair--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/lifestyle/cafe-swing-chair--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/lifestyle/cafe-swing-chair--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/lifestyle/cafe-swing-chair--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "cafe-window-valley",
+  "tier": "B",
+  "category": "lifestyle",
+  "alt": "Nidhi from behind at a cafe window looking out over green hills",
+  "tags": [
+   "cafe",
+   "travel"
+  ],
+  "picks": [],
+  "focal": [
+   0.45,
+   0.45
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAACwBQCdASoSABgAPu1qq1EppaOiqAqpMB2JYwCdMxmv/gHkGy62n050anBMU1OmTZboIz2upQAA4cbqxNdD2ZlcpCF4cHYSbOSj9srDCTVXbsbWGQGbwQMayVqzqIxSW5wzQCLSnam8z5XPjr8da8eTr7qy4ExDNPClgpvzJ8aZUj7RmbgwxZF8yRR1w0Ma1C0Cr8ZSeFwRnm2TMBi1ydEgCL/iXtUqetm2RNuvHFywd+L8ZWrc4AAA",
+  "files": {
+   "full": {
+    "src": "/images/lifestyle/cafe-window-valley.webp",
+    "width": 1800,
+    "height": 2400
+   },
+   "thumb": {
+    "src": "/images/lifestyle/cafe-window-valley--thumb.webp",
+    "width": 480,
+    "height": 640
+   },
+   "portrait": {
+    "src": "/images/lifestyle/cafe-window-valley--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/lifestyle/cafe-window-valley--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/lifestyle/cafe-window-valley--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/lifestyle/cafe-window-valley--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "pink-coord-chai-balcony",
+  "tier": "B",
+  "category": "lifestyle",
+  "alt": "Nidhi in a pink co-ord sipping chai on a balcony with pine trees",
+  "tags": [
+   "cafe",
+   "travel"
+  ],
+  "picks": [],
+  "focal": [
+   0.297,
+   0.453
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADwAwCdASoNABgAPu1iqU2ppaOiMAgBMB2JQAAL3ZnSeBbnAYsxN9uAAMs5XlDB2ydJiRoHSd6BGc1hBENLY+aacuD4W++7ODECr6uMCTrVec6bbiiqDM3yEvuNJqdmqr/3JR5UcOUeciVYsJ5JBG57g/NmumrT+uP0rggTayHXrD3Z4kBoaMgAAAA=",
+  "files": {
+   "full": {
+    "src": "/images/lifestyle/pink-coord-chai-balcony.webp",
+    "width": 1242,
+    "height": 2208
+   },
+   "thumb": {
+    "src": "/images/lifestyle/pink-coord-chai-balcony--thumb.webp",
+    "width": 480,
+    "height": 853
+   },
+   "portrait": {
+    "src": "/images/lifestyle/pink-coord-chai-balcony--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/lifestyle/pink-coord-chai-balcony--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/lifestyle/pink-coord-chai-balcony--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/lifestyle/pink-coord-chai-balcony--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "denim-dress-balcony-full",
+  "tier": "B",
+  "category": "travel",
+  "alt": "Nidhi in a denim shirt dress posing on a hillside hotel balcony",
+  "tags": [
+   "full-length"
+  ],
+  "picks": [],
+  "focal": [
+   0.528,
+   0.297
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABQBQCdASoSABgAPu1mq0+ppSOiMBgIATAdiWUAyNQQ8CSVaHO+2opM7SKmQrxTlN15wAAA/c6ebrurix0mYqhmv3cUgbJlF6kyrMcYuv6kqN+AKnFpzp9+DKa9EpudJR65viJaQzyISQcEtfq8ZF7NTdSVxlaTBMh4M0CWDyFxhsaZ1/kJ8YD1E6xQdOZ/cco5eth9GvhBIqR/ZRtIWnXnecn3oAAA",
+  "files": {
+   "full": {
+    "src": "/images/travel/denim-dress-balcony-full.webp",
+    "width": 1800,
+    "height": 2400
+   },
+   "thumb": {
+    "src": "/images/travel/denim-dress-balcony-full--thumb.webp",
+    "width": 480,
+    "height": 640
+   },
+   "portrait": {
+    "src": "/images/travel/denim-dress-balcony-full--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/travel/denim-dress-balcony-full--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/travel/denim-dress-balcony-full--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/travel/denim-dress-balcony-full--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "heritage-stairs",
+  "tier": "B",
+  "category": "travel",
+  "alt": "Nidhi climbing stone stairs toward a heritage hill-station building",
+  "tags": [
+   "architecture"
+  ],
+  "picks": [],
+  "focal": [
+   0.52,
+   0.4
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAwBQCdASoSABgAPu1ur1IppiQiqAgBMB2JQBdgZYAgFYVl3Pj4xwoAkDKjLsecDgkcrgD+zm6BIm/0OQoCWqoMiUrM6aA/+JyETiqbKnbsbUQsye9wZNix/+NpFdutwMJ8SrimQnOPT7R4f68BuL5GFai6xjlm7zleYcKaoKjM8nly1tpWl9HGDWfb1/CQlPAvhfz9dFD1UJtBORhWksFl4HGsWmz2ahMEKqcHhIFSYPGWoAAAAA==",
+  "files": {
+   "full": {
+    "src": "/images/travel/heritage-stairs.webp",
+    "width": 1800,
+    "height": 2400
+   },
+   "thumb": {
+    "src": "/images/travel/heritage-stairs--thumb.webp",
+    "width": 480,
+    "height": 640
+   },
+   "portrait": {
+    "src": "/images/travel/heritage-stairs--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/travel/heritage-stairs--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/travel/heritage-stairs--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/travel/heritage-stairs--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "mountain-river-road",
+  "tier": "B",
+  "category": "travel",
+  "alt": "Nidhi in a black jacket beside a glacial river on a mountain road",
+  "tags": [
+   "trek",
+   "road-trip"
+  ],
+  "picks": [],
+  "focal": [
+   0.662,
+   0.279
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRtQAAABXRUJQVlA4IMgAAACwBQCdASoSABgAPu1qrVEppaQiqAqpMB2JYwCw7Yyed48Tq9BmsyOnCVokAItx4XCUK5dIRgAA/p4cVQrIjGxn80Q/9/qzBVNfHy4/+ZNSYhHFrbfYE/fEaPaOErL8si+EPuggQ6y5DcuhoLJEw5LHP2mYbhO3WQt3Dsj/83hBcajKiMk7ielSC8ok/Il5wIAXJ/qzSXgf0c4x/JKj7K4OimY4DlzbLsjDXBN7W38T3vmiC+LSaaBXf7bopjryiD3skjU3soAAAA==",
+  "files": {
+   "full": {
+    "src": "/images/travel/mountain-river-road.webp",
+    "width": 1210,
+    "height": 1612
+   },
+   "thumb": {
+    "src": "/images/travel/mountain-river-road--thumb.webp",
+    "width": 480,
+    "height": 639
+   },
+   "portrait": {
+    "src": "/images/travel/mountain-river-road--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/travel/mountain-river-road--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "portraitSmall": {
+    "src": "/images/travel/mountain-river-road--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "open-road-arms-wide",
+  "tier": "B",
+  "category": "travel",
+  "alt": "Nidhi from behind with arms open on a curving hill road under cloudy skies",
+  "tags": [
+   "road-trip",
+   "landscape"
+  ],
+  "picks": [
+   "wide-banner"
+  ],
+  "focal": [
+   0.48,
+   0.38
+  ],
+  "orientation": "landscape",
+  "placeholder": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAACQBACdASoYABIAPu1ur1IppiQiqAgBMB2JZQC90A9/Ea+RbHzIJOQ9GYJ/IQgA+5f19wKRuJl3QwOTvIgzEB/R50JGowqUIkCl1588sHPV+t91uipdNdXsKimFL179HoBjohqrNUy4uSyqxHpeRYxluBkojk97kxhzk300hi0gEX+snNP5myX+fd0Q3c0edPSffedAAAA=",
+  "files": {
+   "full": {
+    "src": "/images/travel/open-road-arms-wide.webp",
+    "width": 2400,
+    "height": 1800
+   },
+   "thumb": {
+    "src": "/images/travel/open-road-arms-wide--thumb.webp",
+    "width": 480,
+    "height": 360
+   },
+   "portrait": {
+    "src": "/images/travel/open-road-arms-wide--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/travel/open-road-arms-wide--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "wide": {
+    "src": "/images/travel/open-road-arms-wide--wide.webp",
+    "width": 1920,
+    "height": 1080
+   },
+   "portraitSmall": {
+    "src": "/images/travel/open-road-arms-wide--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "open-road-arms-wide-tall",
+  "tier": "B",
+  "category": "travel",
+  "alt": "Nidhi walking a wet hill road with arms outstretched, pine trees on both sides",
+  "tags": [
+   "road-trip"
+  ],
+  "picks": [],
+  "focal": [
+   0.49,
+   0.5
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABQBACdASoSABgAPu1srVIppaQiqAgBMB2JZQDGfBBdr9P5V6FspOR4lpoAAP6XmESfRIdlc6II/d17y5wfBC0oFwImQBaZZf+hLw+z3tVui8gq4NTAIUMkHi/PDjVUYKJQS+AtSbJj9MvuMx7IJ+9Awu0nXwkfjyAecEfJLvG+jLzF/VC7ltoohneudgAA",
+  "files": {
+   "full": {
+    "src": "/images/travel/open-road-arms-wide-tall.webp",
+    "width": 1800,
+    "height": 2400
+   },
+   "thumb": {
+    "src": "/images/travel/open-road-arms-wide-tall--thumb.webp",
+    "width": 480,
+    "height": 640
+   },
+   "portrait": {
+    "src": "/images/travel/open-road-arms-wide-tall--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/travel/open-road-arms-wide-tall--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/travel/open-road-arms-wide-tall--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/travel/open-road-arms-wide-tall--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "pine-forest-wall",
+  "tier": "B",
+  "category": "travel",
+  "alt": "Nidhi sitting on a stone wall in a sunlit pine forest",
+  "tags": [
+   "trek",
+   "forest"
+  ],
+  "picks": [],
+  "focal": [
+   0.436,
+   0.456
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAADQBACdASoSABgAPu1sq1EppaOiqAqpMB2JQAqoMEV/cEP4xsiCH48B453YrjgOwAD+zPj2xowVpPNnz7B7p+2xq7LGKceZl4XGGiFAPdHR6WEYfIwmq1lWtSBpu1vcs7nkwCbtPDjmYyNk7BQIpGcqEbbhCqG92iWX44R19gJvxCwlZT5DbfNMyZGtPG6QLsWdZ9h+fGIo6sxuRCDhcQHacqTjELUIdu4/7tKzCndekzFLt+yAAA==",
+  "files": {
+   "full": {
+    "src": "/images/travel/pine-forest-wall.webp",
+    "width": 1800,
+    "height": 2400
+   },
+   "thumb": {
+    "src": "/images/travel/pine-forest-wall--thumb.webp",
+    "width": 480,
+    "height": 640
+   },
+   "portrait": {
+    "src": "/images/travel/pine-forest-wall--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/travel/pine-forest-wall--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/travel/pine-forest-wall--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/travel/pine-forest-wall--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "river-blue-dress",
+  "tier": "B",
+  "category": "travel",
+  "alt": "Nidhi in a blue polka-dot dress by a river with a bridge behind",
+  "tags": [
+   "ethnic",
+   "river"
+  ],
+  "picks": [],
+  "focal": [
+   0.538,
+   0.676
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADQAwCdASoSABgAPu1iqE2ppaOiMAgBMB2JZQC7AAuHT7XaZPlfkwAAyW0N9lU3q+onjf3vsYp3tLfWAAegRqPNDQhw52Xp2jfWPc4MTtQAQTcY0y/MK85WPa3teTmg570IJ0d24aRWmlBXuBZjgQhTe9e7+Db3h/4I93qWGc1IcAAA",
+  "files": {
+   "full": {
+    "src": "/images/travel/river-blue-dress.webp",
+    "width": 1800,
+    "height": 2400
+   },
+   "thumb": {
+    "src": "/images/travel/river-blue-dress--thumb.webp",
+    "width": 480,
+    "height": 640
+   },
+   "portrait": {
+    "src": "/images/travel/river-blue-dress--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/travel/river-blue-dress--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/travel/river-blue-dress--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/travel/river-blue-dress--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "bakehouse-hair-flip",
+  "tier": "B",
+  "category": "western",
+  "alt": "Nidhi flipping her hair outside a green bakehouse storefront",
+  "tags": [
+   "street",
+   "lifestyle"
+  ],
+  "picks": [],
+  "focal": [
+   0.5,
+   0.33
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAADQBACdASoSABgAPu1qrlCppaQiqAqpMB2JZQC7ABBfexmJkc25CRAXUuMY9AoIAAD57UOUeuO7/VgykBOWSsMkotosOwSfx6AMwPXtdn4PPYweGVJnjJ11hC52OseUNxkTBct56XumMuLmEdPtiHJYnDACnxjLBjdnQWhh6bB4yoH7j72yjEB5PfNIPguaexqiFPPLQ+shar2TAmrxQAAA",
+  "files": {
+   "full": {
+    "src": "/images/western/bakehouse-hair-flip.webp",
+    "width": 1576,
+    "height": 2100
+   },
+   "thumb": {
+    "src": "/images/western/bakehouse-hair-flip--thumb.webp",
+    "width": 480,
+    "height": 640
+   },
+   "portrait": {
+    "src": "/images/western/bakehouse-hair-flip--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/western/bakehouse-hair-flip--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/western/bakehouse-hair-flip--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/western/bakehouse-hair-flip--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "brick-wall-flatlay",
+  "tier": "B",
+  "category": "western",
+  "alt": "Nidhi lying against a red brick surface, playful overhead angle",
+  "tags": [
+   "fashion",
+   "street"
+  ],
+  "picks": [],
+  "focal": [
+   0.6,
+   0.38
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABwBACdASoOABgAPu1iqU2ppaOiMAgBMB2JbACdMoRwACXHT/sdSxA+Nl+LAAD9l9xyrsRSIskd6Rr0Yz81ZOXMO8wS8zu2O4FyIxpjj+nI1E2qfyq7q1330zYiuntr9EBOiqs6vLSYZVWpmgQR8qbcRXC6oXG5SZWP9+zd6AA=",
+  "files": {
+   "full": {
+    "src": "/images/western/brick-wall-flatlay.webp",
+    "width": 1179,
+    "height": 2020
+   },
+   "thumb": {
+    "src": "/images/western/brick-wall-flatlay--thumb.webp",
+    "width": 480,
+    "height": 822
+   },
+   "portrait": {
+    "src": "/images/western/brick-wall-flatlay--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/western/brick-wall-flatlay--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/western/brick-wall-flatlay--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/western/brick-wall-flatlay--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "green-top-skirt-hill-view",
+  "tier": "B",
+  "category": "western",
+  "alt": "Nidhi in a green top, black skirt and boots on a rooftop with a valley view",
+  "tags": [
+   "fashion",
+   "travel"
+  ],
+  "picks": [],
+  "focal": [
+   0.289,
+   0.275
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABwBACdASoNABgAPu1iqU2ppaOiMAgBMB2JaACdMoADYGKON7IP2yH9XvQlAAD+Isw8dGo+dKahJjqYAFbAPHmBT4S4GRqGBUFpj/Ky8jsvLQsPCFk5K/xvzK7gBAOSCAWvybvCMRxdBW71PnYXGggbVvrEqoBS+UlsTN8HabgS7wrBozzviHFqkZYcYjQLYGP14wnoAAA=",
+  "files": {
+   "full": {
+    "src": "/images/western/green-top-skirt-hill-view.webp",
+    "width": 1242,
+    "height": 2208
+   },
+   "thumb": {
+    "src": "/images/western/green-top-skirt-hill-view--thumb.webp",
+    "width": 480,
+    "height": 853
+   },
+   "portrait": {
+    "src": "/images/western/green-top-skirt-hill-view--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/western/green-top-skirt-hill-view--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/western/green-top-skirt-hill-view--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/western/green-top-skirt-hill-view--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ },
+ {
+  "id": "teal-top-skirt-sky",
+  "tier": "B",
+  "category": "western",
+  "alt": "Nidhi in a teal top and grey skirt on a viewpoint above the valley",
+  "tags": [
+   "fashion",
+   "travel"
+  ],
+  "picks": [],
+  "focal": [
+   0.505,
+   0.454
+  ],
+  "orientation": "portrait",
+  "placeholder": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAAAQBQCdASoSABgAPu1gqE2ppSOiMAgBMB2JQ4ABfSN2BpfbBSaRP98Y14y+xRFqRywAAMVoHPAIP0U4p/ZLIFG40hgq7c+eqHtkWgD7B8GSnq1ek/GHX2f+pWhiCzOSezOdRppoyGzX2TUT3EUeawisXF7wpwWbZByexj5NO8kWKoN6L2HfB9kAAAA=",
+  "files": {
+   "full": {
+    "src": "/images/western/teal-top-skirt-sky.webp",
+    "width": 1800,
+    "height": 2400
+   },
+   "thumb": {
+    "src": "/images/western/teal-top-skirt-sky--thumb.webp",
+    "width": 480,
+    "height": 640
+   },
+   "portrait": {
+    "src": "/images/western/teal-top-skirt-sky--portrait.webp",
+    "width": 1080,
+    "height": 1350
+   },
+   "square": {
+    "src": "/images/western/teal-top-skirt-sky--square.webp",
+    "width": 900,
+    "height": 900
+   },
+   "story": {
+    "src": "/images/western/teal-top-skirt-sky--story.webp",
+    "width": 1080,
+    "height": 1920
+   },
+   "portraitSmall": {
+    "src": "/images/western/teal-top-skirt-sky--portrait-540.webp",
+    "width": 540,
+    "height": 675
+   }
+  }
+ }
+]

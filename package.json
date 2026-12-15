@@ -1,0 +1,26 @@
+{
+  "name": "nidhulogy-fe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio and booking site for Nidhi Dubey (@nidhulogy)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out",
+    "lint": "next lint",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "typescript": "^7.0.2"
+  }
+}

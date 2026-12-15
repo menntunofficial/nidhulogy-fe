@@ -1,0 +1,68 @@
+import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
+import { site } from '@/data/site';
+import './globals.css';
+
+const fraunces = localFont({
+  src: [
+    { path: '../fonts/Fraunces.woff2', style: 'normal', weight: '300 600' },
+    { path: '../fonts/Fraunces-Italic.woff2', style: 'italic', weight: '300 600' },
+  ],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const manrope = localFont({
+  src: [{ path: '../fonts/Manrope.woff2', style: 'normal', weight: '200 800' }],
+  variable: '--font-body',
+  display: 'swap',
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} · Model, creator and biology teacher | nidhulogy`,
+    template: `%s | nidhulogy`,
+  },
+  description: site.description,
+  keywords: ['Nidhi Dubey', 'nidhulogy', 'model', 'Indian creator', 'influencer', 'brand collaboration', 'biology teacher', 'travel creator'],
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: site.url,
+    siteName: 'nidhulogy',
+    title: `${site.name} · Model, creator and biology teacher`,
+    description: site.description,
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Nidhi Dubey, nidhulogy' }],
+    locale: 'en_IN',
+  },
+  twitter: { card: 'summary_large_image', images: ['/og-image.jpg'] },
+  icons: {
+    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/favicon.ico', sizes: '48x48' }],
+    apple: '/apple-touch-icon.png',
+  },
+  manifest: '/manifest.webmanifest',
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#130A17' },
+    { media: '(prefers-color-scheme: light)', color: '#FBF4F1' },
+  ],
+  width: 'device-width',
+  initialScale: 1,
+};
+
+// Sets the theme before the page paints: saved choice, else the phone's own setting.
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})()`;
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-IN" className={`${fraunces.variable} ${manrope.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}

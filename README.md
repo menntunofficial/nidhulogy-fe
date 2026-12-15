@@ -1,0 +1,63 @@
+# nidhulogy.in
+
+Portfolio and booking site for **Nidhi Dubey (@nidhulogy)**: model, creator and biology teacher.
+
+- Phone-first, light and dark mode (follows the phone's setting, with a switch)
+- Static site (Next.js export) served by Netlify, no server to run
+- Brand enquiries go to **Telegram** with the full message and one-tap reply buttons
+
+## Edit the content
+
+Almost everything lives in **`src/data/site.ts`**: stats, measurements, contact details, brands, services, reels, YouTube videos and PDFs.
+A value left as `null` (or an empty list) hides that part of the site, so nothing unfinished shows.
+
+Photos live in `public/images/` and are listed in `src/data/images.json` (alt text, category, tier, crops).
+Logos and icons are in `public/brand/` and `public/`.
+
+## Run locally
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm test         # tests for the Telegram alert
+npm run build    # static site in ./out
+```
+
+## Deploy on Netlify (one time)
+
+1. **Add the site:** Netlify → Add new site → Import from GitHub → `menntunofficial/nidhulogy-fe`.
+   The build settings come from `netlify.toml` (build `npm run build`, publish `out`).
+2. **Telegram alerts:** Site configuration → Environment variables → add
+   - `TELEGRAM_BOT_TOKEN`: from @BotFather
+   - `TELEGRAM_CHAT_ID`: send your bot a message, open
+     `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy the number after `"chat":{"id":`.
+     For a group, add the bot to the group and use the group's id (starts with `-100`).
+
+   Then trigger a new deploy so the function picks them up.
+3. **Forms:** Netlify → Forms → enable form detection if it's off. The form is registered from `public/__forms.html`.
+4. **Domain:** Domain management → Add domain → `nidhulogy.in`. Copy the DNS records Netlify shows into GoDaddy
+   (or point GoDaddy's nameservers to Netlify). HTTPS is issued automatically.
+5. **Test:** send an enquiry from the live site. It should arrive in Telegram within a few seconds,
+   and is also saved under Netlify → Forms.
+
+## How enquiries work
+
+```
+Visitor fills the form ─► Netlify Forms (spam filter + saved copy)
+                           └─► netlify/functions/submission-created.mjs ─► Telegram message with
+                                                                            WhatsApp and email reply buttons
+```
+
+If Telegram is down or the variables are missing, the enquiry is still saved in Netlify Forms and the function logs the reason.
+
+## Structure
+
+```
+src/app/            pages: home, privacy, 404, sitemap, robots, manifest
+src/components/     header, gallery + lightbox, services, enquiry form, YouTube embed
+src/data/site.ts    all editable content
+src/data/images.json photo catalogue
+netlify/functions/  Telegram alert
+public/__forms.html hidden copy of the form for Netlify
+tests/              tests for the alert
+```

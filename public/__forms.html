@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Forms</title></head>
+<body>
+<!-- Netlify reads this hidden copy at deploy time to register the enquiry form and its fields.
+     The real form on the home page posts here with fetch(). Keep the field names in sync. -->
+<form name="enquiry" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field">
+  <input name="type">
+  <input name="name">
+  <input name="brand">
+  <input name="email">
+  <input name="phone">
+  <input name="services">
+  <input name="budget">
+  <input name="dates">
+  <textarea name="message"></textarea>
+  <input name="page">
+</form>
+</body>
+</html>
