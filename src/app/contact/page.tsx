@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ld, pageGraph, pageMeta } from '@/lib/seo';
 import EnquiryForm from '@/components/EnquiryForm';
 import Photo from '@/components/Photo';
 import { RiseTitle } from '@/components/Blocks';
@@ -8,11 +9,17 @@ import { site } from '@/data/site';
 import { byId } from '@/lib/images';
 import { mailLink, whatsappLink } from '@/lib/contact';
 
-export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Send a collaboration enquiry to Nidhi Dubey (@nidhulogy) for modeling, ad shoots and Instagram or YouTube campaigns.',
-  alternates: { canonical: '/contact/' },
+const seo = {
+  title: 'Book a Brand Collab',
+  description: 'Send a collaboration enquiry to Nidhi Dubey (@nidhulogy) for modeling, ad shoots, Instagram and YouTube campaigns. Replies within 48 hours.',
+  path: '/contact/',
+  shareTitle: 'Book a collab with Nidhi Dubey',
+  shareDescription: 'Tell us about your brand and your idea. Replies within 48 hours.',
+  image: 'contact',
+  imageAlt: 'Nidhi Dubey with chai at a café',
 };
+
+export const metadata: Metadata = pageMeta(seo);
 
 const after = [
   'Your enquiry reaches Nidhi’s team straight away.',
@@ -25,6 +32,7 @@ export default function Contact() {
   const mail = mailLink();
   return (
     <div className="wrap contact-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(pageGraph({ path: seo.path, name: 'Contact and booking', type: 'ContactPage', description: seo.description }))} />
       <section className="contact-side" aria-labelledby="ct-title">
         <p className="ey fade-up" style={{ ['--i' as string]: 0 }}>Contact</p>
         <div id="ct-title"><RiseTitle text="Tell me about" accent="your brand." /></div>

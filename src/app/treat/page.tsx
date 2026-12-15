@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ld, pageGraph, pageMeta } from '@/lib/seo';
 import TreatMenu from '@/components/TreatMenu';
 import { RiseTitle } from '@/components/Blocks';
 import { Heart, Polaroid } from '@/components/Decor';
@@ -6,11 +7,17 @@ import { Gift } from '@/components/Icons';
 import { treats } from '@/data/site';
 import { byId } from '@/lib/images';
 
-export const metadata: Metadata = {
-  title: 'Send a treat',
+const seo = {
+  title: 'Send a Treat',
   description: 'Loved a video by Nidhi Dubey (@nidhulogy)? Send her a little treat, from a cutting chai to the next mountain trip, straight over UPI.',
-  alternates: { canonical: '/treat/' },
+  path: '/treat/',
+  shareTitle: 'Buy Nidhi a chai ☕',
+  shareDescription: 'Loved a video? Send her a little treat over UPI, from a ₹51 chai to the next mountain trip.',
+  image: 'treat',
+  imageAlt: 'Nidhi Dubey with chai on a balcony',
 };
+
+export const metadata: Metadata = pageMeta(seo);
 
 const steps = [
   { t: 'Pick a treat', d: 'A chai, a slice of cake, or any amount you like.' },
@@ -21,6 +28,7 @@ const steps = [
 export default function Treat() {
   return (
     <div className="wrap treat-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(pageGraph({ path: seo.path, name: 'Send a treat', type: 'WebPage', description: seo.description }))} />
       <header className="treat-head">
         <div className="th-copy">
           <p className="ey fade-up" style={{ ['--i' as string]: 0 }}>Send a treat</p>

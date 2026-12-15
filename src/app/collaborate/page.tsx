@@ -1,15 +1,22 @@
 import type { Metadata } from 'next';
+import { ld, pageGraph, pageMeta, PERSON_ID } from '@/lib/seo';
 import Photo from '@/components/Photo';
 import { CtaBand, RiseTitle, SectionHead } from '@/components/Blocks';
 import { Arrow, Check, Plus } from '@/components/Icons';
 import { site } from '@/data/site';
 import { byId } from '@/lib/images';
 
-export const metadata: Metadata = {
-  title: 'Collaborate',
-  description: 'Work with Nidhi Dubey: modeling, ad shoots, Instagram and YouTube collaborations and paid ads. How it works, brands she has worked with and common questions.',
-  alternates: { canonical: '/collaborate/' },
+const seo = {
+  title: 'Brand Collaborations & Services',
+  description: 'Work with Nidhi Dubey on modeling, ad shoots, Instagram and YouTube collabs and paid ads. Services, how it works, brands she\'s worked with and FAQs.',
+  path: '/collaborate/',
+  shareTitle: 'Work with Nidhi Dubey',
+  shareDescription: 'Modeling, ad shoots and Instagram and YouTube campaigns. Replies within 48 hours.',
+  image: 'collaborate',
+  imageAlt: 'Nidhi Dubey in a red anarkali',
 };
+
+export const metadata: Metadata = pageMeta(seo);
 
 export default function Collaborate() {
   const faqLd = {
@@ -20,7 +27,8 @@ export default function Collaborate() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(pageGraph({ path: seo.path, name: 'Brand collaborations', description: seo.description, extra: [{ '@type': 'ItemList', name: 'Collaboration services', itemListElement: site.services.map((sv, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: sv.title, description: sv.detail, serviceType: sv.title, provider: { '@id': PERSON_ID }, areaServed: { '@type': 'Country', name: 'India' } } })) }] }))} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqLd)} />
 
       <section className="wrap page-hero" aria-labelledby="co-title">
         <p className="ey fade-up" style={{ ['--i' as string]: 0 }}>Collaborate</p>

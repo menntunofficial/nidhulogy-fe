@@ -1,14 +1,21 @@
 import type { Metadata } from 'next';
+import { ld, pageGraph, pageMeta } from '@/lib/seo';
 import FanNoteForm from '@/components/FanNoteForm';
 import { RiseTitle } from '@/components/Blocks';
 import { Doodle, Heart, Polaroid, Sparkle } from '@/components/Decor';
 import { byId } from '@/lib/images';
 
-export const metadata: Metadata = {
-  title: 'Fan notes',
+const seo = {
+  title: 'Anonymous Fan Notes',
   description: 'Send Nidhi Dubey (@nidhulogy) an anonymous note, photo or short video: a compliment, a question, a video idea or a biology doubt. No sign-up, no email.',
-  alternates: { canonical: '/notes/' },
+  path: '/notes/',
+  shareTitle: 'Leave Nidhi a little note 💌',
+  shareDescription: 'Send Nidhi an anonymous note, photo or short video. No sign-up, no email: it goes straight to her.',
+  image: 'notes',
+  imageAlt: 'Nidhi Dubey in a pink dress under an arch',
 };
+
+export const metadata: Metadata = pageMeta(seo);
 
 const promises = [
   { t: 'Really anonymous', d: 'No sign-up, no email, no phone number. Add a name only if you want to.' },
@@ -19,6 +26,7 @@ const promises = [
 export default function Notes() {
   return (
     <div className="wrap notes-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(pageGraph({ path: seo.path, name: 'Fan notes', type: 'WebPage', description: seo.description }))} />
       <section className="notes-side" aria-labelledby="nt-title">
         <p className="ey fade-up" style={{ ['--i' as string]: 0 }}>Fan mail · photos &amp; videos too</p>
         <div id="nt-title"><RiseTitle text="Leave Nidhi a" accent="little note." /></div>

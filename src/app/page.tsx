@@ -5,6 +5,7 @@ import { Arrow, Camera, Chat, HeartFill, Play } from '@/components/Icons';
 import { fanNotes, site } from '@/data/site';
 import { byId, byIds, byPick } from '@/lib/images';
 import { whatsappLink } from '@/lib/contact';
+import { ld, pageGraph, PERSON_ID } from '@/lib/seo';
 
 export default function Home() {
   const hero = byPick('hero-mobile')!;
@@ -14,22 +15,10 @@ export default function Home() {
   const wa = whatsappLink();
   const { stats } = site;
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: site.name,
-    alternateName: site.handle,
-    url: site.url,
-    image: `${site.url}${hero.files.portrait!.src}`,
-    jobTitle: site.roles.join(', '),
-    description: site.description,
-    sameAs: [site.social.instagram, site.social.youtube],
-    ...(site.contact.email ? { email: site.contact.email } : {}),
-  };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(pageGraph({ path: '/', name: `${site.name} · Model, creator and biology teacher`, type: 'ProfilePage', description: site.description, main: { mainEntity: { '@id': PERSON_ID } } }))} />
 
       {/* ---------- Hero ---------- */}
       <section className="wrap hero" aria-labelledby="hero-title">

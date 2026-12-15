@@ -5,7 +5,8 @@
  */
 
 export const site = {
-  url: 'https://nidhulogy.in',
+  // Filled in at build time from Netlify's primary address (see next.config.mjs).
+  url: process.env.SITE_URL || 'https://nidhulogy.in',
   name: 'Nidhi Dubey',
   handle: 'nidhulogy',
   roles: ['Model', 'Creator', 'Biology teacher'],
@@ -13,6 +14,8 @@ export const site = {
   description:
     'Nidhi Dubey (@nidhulogy) is a model, content creator and biology teacher from India. Book her for modeling, ad shoots and Instagram and YouTube collaborations.',
   openForCollabs: 'Open for collabs · 2027',
+  // Google Search Console → Add property → HTML tag: paste only the content="…" value here.
+  googleSiteVerification: null as string | null,
   replyPromise: 'Replies within 48 hours.',
 
   contact: {

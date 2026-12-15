@@ -1,15 +1,22 @@
 import type { Metadata } from 'next';
+import { ld, pageGraph, pageMeta, PERSON_ID } from '@/lib/seo';
 import Photo from '@/components/Photo';
 import { CtaBand, RiseTitle, SectionHead } from '@/components/Blocks';
 import { Heart, Polaroid, Sparkle } from '@/components/Decor';
 import { site } from '@/data/site';
 import { byId, byPick } from '@/lib/images';
 
-export const metadata: Metadata = {
-  title: 'About',
-  description: 'The story of Nidhi Dubey: biology teacher, content creator, traveller and model, the person behind @nidhulogy.',
-  alternates: { canonical: '/about/' },
+const seo = {
+  title: 'About · Creator & Biology Teacher',
+  description: 'Meet Nidhi Dubey (@nidhulogy): a biology teacher turned content creator and model who explains beauty, travel and lifestyle in a way people remember.',
+  path: '/about/',
+  shareTitle: 'Meet Nidhi Dubey',
+  shareDescription: 'Biology teacher, creator, traveller and model: the person behind @nidhulogy.',
+  image: 'about',
+  imageAlt: 'Nidhi Dubey smiling in the mountains',
 };
+
+export const metadata: Metadata = pageMeta(seo);
 
 export default function About() {
   const a = site.about;
@@ -18,6 +25,7 @@ export default function About() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(pageGraph({ path: seo.path, name: 'About Nidhi Dubey', type: 'AboutPage', description: seo.description, main: { mainEntity: { '@id': PERSON_ID } } }))} />
       <section className="wrap about-hero" aria-labelledby="ab-title">
         <div className="ah-copy">
           <p className="ey fade-up" style={{ ['--i' as string]: 0 }}>About · The study of Nidhi</p>

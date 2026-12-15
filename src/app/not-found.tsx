@@ -1,3 +1,14 @@
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Page not found',
+  description: 'This page could not be found on nidhulogy.in.',
+  robots: { index: false, follow: true },
+  alternates: { canonical: null },
+  openGraph: null,
+  twitter: null,
+};
+
 export default function NotFound() {
   return (
     <div className="prose" style={{ textAlign: 'center', minHeight: '70vh', alignContent: 'center' }}>
