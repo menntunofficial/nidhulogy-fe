@@ -67,13 +67,13 @@ test('handler sends to Telegram with env vars and survives failures', async () =
 
 test('follows a group that Telegram upgraded to a supergroup', async () => {
   process.env.TELEGRAM_BOT_TOKEN = 'TEST';
-  process.env.TELEGRAM_CHAT_ID = '-5202600651';
+  process.env.TELEGRAM_CHAT_ID = '-100000000001';
   const ids = [];
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (url, opts) => {
     const id = JSON.parse(opts.body).chat_id;
     ids.push(id);
-    if (id === '-5202600651') {
+    if (id === '-100000000001') {
       return new Response(JSON.stringify({ ok: false, error_code: 400, description: 'Bad Request: group chat was upgraded to a supergroup chat', parameters: { migrate_to_chat_id: -1001234567890 } }), { status: 400 });
     }
     return new Response('{"ok":true}');
@@ -81,7 +81,7 @@ test('follows a group that Telegram upgraded to a supergroup', async () => {
   const res = await handler({ body: JSON.stringify({ payload }) });
   globalThis.fetch = realFetch;
   assert.equal(res.body, 'Sent');
-  assert.deepEqual(ids, ['-5202600651', -1001234567890]);
+  assert.deepEqual(ids, ['-100000000001', -1001234567890]);
 });
 
 test('handler without env vars does not crash', async () => {
@@ -110,8 +110,8 @@ test('fan note shows only the chosen name, vibe and note, never technical detail
 
 test('fan notes go to the fans group, enquiries to the queries group', async () => {
   process.env.TELEGRAM_BOT_TOKEN = 'TEST';
-  process.env.TELEGRAM_CHAT_ID = '-5202600651';
-  process.env.TELEGRAM_FANS_CHAT_ID = '-5413321156';
+  process.env.TELEGRAM_CHAT_ID = '-100000000001';
+  process.env.TELEGRAM_FANS_CHAT_ID = '-100000000002';
   const ids = [];
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (url, opts) => { ids.push(JSON.parse(opts.body).chat_id); return new Response('{"ok":true}'); };
@@ -120,14 +120,14 @@ test('fan notes go to the fans group, enquiries to the queries group', async () 
   const unknown = await handler({ body: JSON.stringify({ payload: { form_name: 'other', data: {} } }) });
   const bot = await handler({ body: JSON.stringify({ payload: { ...fanNote, data: { ...fanNote.data, 'bot-field': 'x' } } }) });
   globalThis.fetch = realFetch;
-  assert.deepEqual(ids, ['-5413321156', '-5202600651']);
+  assert.deepEqual(ids, ['-100000000002', '-100000000001']);
   assert.equal(unknown.body, 'Ignored');
   assert.equal(bot.body, 'Ignored');
 });
 
 test('fan note without its group id is kept in Netlify, not sent to the brand group', async () => {
   process.env.TELEGRAM_BOT_TOKEN = 'TEST';
-  process.env.TELEGRAM_CHAT_ID = '-5202600651';
+  process.env.TELEGRAM_CHAT_ID = '-100000000001';
   delete process.env.TELEGRAM_FANS_CHAT_ID;
   const res = await handler({ body: JSON.stringify({ payload: fanNote }) });
   assert.match(res.body, /without Telegram/);
@@ -148,7 +148,7 @@ test('attachment details are read from either an object or a bare URL', () => {
 
 test('photo is sent blurred, as a reply to the note, in the fans group', async () => {
   process.env.TELEGRAM_BOT_TOKEN = 'TEST';
-  process.env.TELEGRAM_FANS_CHAT_ID = '-5413321156';
+  process.env.TELEGRAM_FANS_CHAT_ID = '-100000000002';
   const calls = [];
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (url, opts) => {
@@ -163,7 +163,7 @@ test('photo is sent blurred, as a reply to the note, in the fans group', async (
   assert.equal(res.body, 'Sent');
   assert.deepEqual(calls.map((c) => c[0]), ['sendMessage', 'sendPhoto']);
   const photo = calls[1][1];
-  assert.equal(photo.chat_id, '-5413321156');
+  assert.equal(photo.chat_id, '-100000000002');
   assert.equal(photo.has_spoiler, 'true');
   assert.equal(photo.photo, 'blob:image/jpeg');
   assert.equal(JSON.parse(photo.reply_parameters).message_id, 77);
@@ -171,7 +171,7 @@ test('photo is sent blurred, as a reply to the note, in the fans group', async (
 
 test('video goes as sendVideo; a failed upload falls back to a link', async () => {
   process.env.TELEGRAM_BOT_TOKEN = 'TEST';
-  process.env.TELEGRAM_FANS_CHAT_ID = '-5413321156';
+  process.env.TELEGRAM_FANS_CHAT_ID = '-100000000002';
   const methods = [];
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (url) => {
