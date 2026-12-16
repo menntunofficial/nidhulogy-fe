@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 
 /**
  * Page-wide effects, set up once per page:
@@ -10,6 +11,8 @@ import { useEffect } from 'react';
  * Everything is skipped for visitors who ask for reduced motion.
  */
 export default function Effects() {
+  // Re-run for each page: pages now change without a full reload.
+  const path = usePathname();
   useEffect(() => {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const els = Array.from(document.querySelectorAll<HTMLElement>('.reveal, .reveal-img'));
@@ -68,6 +71,6 @@ export default function Effects() {
       document.removeEventListener('pointermove', onMove);
       handlers.forEach((off) => off());
     };
-  }, []);
+  }, [path]);
   return null;
 }
