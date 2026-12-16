@@ -6,7 +6,6 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import BottomBar from '@/components/BottomBar';
 import Effects from '@/components/Effects';
-import BadgeSpace from '@/components/BadgeSpace';
 import './globals.css';
 
 const fraunces = localFont({
@@ -70,10 +69,12 @@ export const viewport: Viewport = {
   ],
   width: 'device-width',
   initialScale: 1,
+  // Lets the layout use the iPhone's safe areas (home indicator, notch in landscape).
+  viewportFit: 'cover',
 };
 
 // Sets the theme before the page paints: saved choice, else the phone's own setting.
-const themeScript = `(function(){document.documentElement.classList.remove('no-js');try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})()`;
+const themeScript = `(function(){document.documentElement.classList.remove('no-js');try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t;var c=t==='light'?'#FBF4F1':'#130A17';document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.setAttribute('content',c)})}catch(e){document.documentElement.dataset.theme='dark'}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -91,7 +92,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <BottomBar />
         <Effects />
-        <BadgeSpace />
       </body>
     </html>
   );

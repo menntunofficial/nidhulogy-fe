@@ -1009,8 +1009,57 @@ textarea.inp { resize: vertical; min-height: 120px; }
   .mi-dots { display: none; }
 }
 
-/* Phones: keep the bottom bar clear of the host's "Powered by Netlify" badge (see BadgeSpace.tsx) */
+/* =====================================================================
+   Phones and tablets (Android Chrome, iOS Safari): tab bar, safe areas,
+   keyboard, touch feedback
+   ===================================================================== */
+:root, [data-theme='dark'] { --bar-bg: rgba(30, 17, 37, 0.92); --bar-line: rgba(255, 255, 255, 0.12); }
+[data-theme='light'] { --bar-bg: rgba(255, 251, 252, 0.94); --bar-line: rgba(166, 61, 110, 0.12); }
+
+/* Overscroll (iOS rubber-band, Android stretch) shows the page colour, not white */
+html { background: var(--bg); }
+a, button, summary, [role='switch'] { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* Header and menu stay clear of the notch in landscape */
+.topbar { margin-left: max(12px, env(safe-area-inset-left)); margin-right: max(12px, env(safe-area-inset-right)); }
+.sheet { left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top));
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
+
+/* The tab bar */
+.bottombar {
+  left: 0; right: 0; margin: 0 auto;
+  width: min(480px, calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  padding: 6px; gap: 4px;
+  background: var(--bar-bg); border: 1px solid var(--bar-line);
+  -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
+  box-shadow: 0 12px 32px var(--gshadow), 0 2px 6px rgba(0, 0, 0, 0.12);
+  transition: transform 0.38s cubic-bezier(0.3, 1.1, 0.4, 1), opacity 0.3s ease;
+}
+.bottombar.tucked { transform: translateY(calc(100% + 28px + env(safe-area-inset-bottom))); opacity: 0; pointer-events: none; }
+.bottombar a { min-height: 54px; gap: 3px; }
+.bb-label { font-size: 11px; line-height: 1; letter-spacing: 0.01em; white-space: nowrap; }
+.bottombar a:not(.bb-star) svg { transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.bottombar a:not(.bb-star):active svg { transform: scale(0.86); }
+.bottombar a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 999px; }
+
+/* Raised heart: its ring is the bar's own colour, so it reads as one shape (a bump in the bar) */
+.bb-heart { margin-top: -28px; box-shadow: 0 0 0 6px var(--bar-bg), 0 10px 22px rgba(194, 71, 127, 0.45), inset 0 2px 0 rgba(255, 255, 255, 0.35); }
+.bottombar a.bb-star[aria-current='page'] .bb-heart { box-shadow: 0 0 0 6px var(--bar-bg), 0 0 0 8px rgba(240, 140, 181, 0.55), 0 10px 22px rgba(194, 71, 127, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.35); }
+.bb-heart::before { inset: -9px; }
+.bottombar a.bb-star:active .bb-heart { scale: 0.92; transition: scale 0.15s ease; }
+
+/* Space under the last content for the bar and the home indicator */
 @media (max-width: 959px) {
-  .bottombar { bottom: calc(12px + var(--badge-lift, 0px)); transition: bottom 0.35s cubic-bezier(0.3, 1.3, 0.5, 1); }
-  .site-footer { padding-bottom: calc(120px + var(--badge-lift, 0px)); }
+  .site-footer { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+}
+/* Landscape phones: a slimmer bar */
+@media (max-width: 959px) and (max-height: 500px) {
+  .bottombar { width: min(420px, calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right))); bottom: calc(6px + env(safe-area-inset-bottom)); }
+  .bottombar a { min-height: 46px; }
+  .bb-heart { width: 46px; height: 46px; margin-top: -22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bottombar { transition: opacity 0.2s ease; }
+  .bottombar.tucked { transform: none; }
 }

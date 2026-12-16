@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { site } from '@/data/site';
 import { mailLink, whatsappLink } from '@/lib/contact';
@@ -28,7 +29,7 @@ export default function SiteFooter() {
         <nav aria-label="Pages" className="footer-col">
           <p className="ey">Explore</p>
           {site.nav.map((l) => (
-            <a key={l.href} href={l.href} aria-current={isActive(path, l.href) ? 'page' : undefined}>{l.label}</a>
+            <Link key={l.href} href={l.href} prefetch={false} aria-current={isActive(path, l.href) ? 'page' : undefined}>{l.label}</Link>
           ))}
         </nav>
         <nav aria-label="Social and contact" className="footer-col">
@@ -37,7 +38,7 @@ export default function SiteFooter() {
           <a href={site.social.youtube} target="_blank" rel="noopener">YouTube · @nidhulogy</a>
           {wa && <a href={wa}>WhatsApp</a>}
           {mail && <a href={mail}>Email</a>}
-          <a href="/privacy/" aria-current={isActive(path, '/privacy/') ? 'page' : undefined}>Privacy</a>
+          <Link href="/privacy/" prefetch={false} aria-current={isActive(path, '/privacy/') ? 'page' : undefined}>Privacy</Link>
         </nav>
       </div>
 
